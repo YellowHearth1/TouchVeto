@@ -9,7 +9,14 @@ file, and what to do when the phone refuses.
 
 [Obtainium](https://github.com/ImranR98/Obtainium) and its fork
 [Discoverium](https://github.com/cygnusx-1-org/Discoverium) install apps straight from the page where their authors
-publish them, and tell you about new versions. In either of them tap **Add App**, paste this address and add the app:
+publish them, and tell you about new versions. On the phone, tap the badge of the one you have, then add the app:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Add to Obtainium" src="https://img.shields.io/badge/add%20to-Obtainium-6438B5?style=for-the-badge&logo=obtainium&logoColor=white"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Add to Discoverium" src="https://img.shields.io/badge/add%20to-Discoverium-921658?style=for-the-badge"></a>
+
+Both badges open the same link; if you have both apps, Android asks which one to use. The link goes through a page of
+Obtainium's author, because GitHub does not let a link open an app. If nothing opens, tap the button on that page. Without the
+badge: tap **Add App** and paste this address:
 
 ```text
 https://github.com/YellowHearth1/TouchVeto

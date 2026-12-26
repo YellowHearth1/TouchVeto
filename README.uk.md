@@ -20,6 +20,9 @@
 
 **Захист від хибних дотиків для Android: вимикає пошкоджену частину сенсора, і телефон більше не натискає сам себе.**
 
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Додати в Obtainium" src="https://img.shields.io/badge/%D0%B4%D0%BE%D0%B4%D0%B0%D1%82%D0%B8%20%D0%B2-Obtainium-6438B5?style=for-the-badge&logo=obtainium&logoColor=white"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Додати в Discoverium" src="https://img.shields.io/badge/%D0%B4%D0%BE%D0%B4%D0%B0%D1%82%D0%B8%20%D0%B2-Discoverium-921658?style=for-the-badge"></a>
+
 <img alt="Kotlin 2.5" src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
 <img alt="Jetpack Compose, Material 3" src="https://img.shields.io/badge/Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
 <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-34A853?style=for-the-badge&logo=android&logoColor=white">
@@ -96,6 +99,10 @@
 5. У результаті крапки схожі на хибні дотики, а кружечки — на ваш палець. Торкніться **Показати в журналі**. Торкніться
    запису, і його місце підсвітиться на екрані. Позначте дотики, яких ви не робили, і торкніться **Заблокувати позначені
    місця**.
+
+Користуєтеся [Obtainium](https://github.com/ImranR98/Obtainium) або
+[Discoverium](https://github.com/cygnusx-1-org/Discoverium)? Замість кроку 1 відкрийте цю сторінку на телефоні, торкніться
+потрібного значка вгорі й додайте застосунок там. Про нові версії вас теж повідомлять.
 
 Телефон не дозволяє, потрібні оновлення без магазину чи хочете перевірити файл? Дивіться
 [Встановлення й оновлення](docs/INSTALL.uk.md).

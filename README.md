@@ -21,6 +21,9 @@
 **Ghost touch blocker for Android: it switches off the damaged part of the touchscreen, so the phone stops pressing
 itself.**
 
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Add to Obtainium" src="https://img.shields.io/badge/add%20to-Obtainium-6438B5?style=for-the-badge&logo=obtainium&logoColor=white"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Add to Discoverium" src="https://img.shields.io/badge/add%20to-Discoverium-921658?style=for-the-badge"></a>
+
 <img alt="Kotlin 2.5" src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
 <img alt="Jetpack Compose, Material 3" src="https://img.shields.io/badge/Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
 <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-34A853?style=for-the-badge&logo=android&logoColor=white">
@@ -93,6 +96,10 @@ You need Android 7.0 or newer; [older versions can do a little less](#older-vers
    these touches in order.
 5. On the result, dots look like ghost touches and rings like your finger. Tap **Show in the journal**. Tap a touch to
    light up its place on the screen. Tick the touches you did not make and tap **Block the ticked places**.
+
+Do you use [Obtainium](https://github.com/ImranR98/Obtainium) or
+[Discoverium](https://github.com/cygnusx-1-org/Discoverium)? Instead of step 1, open this page on the phone, tap its badge at
+the top and add the app there. It will also tell you about new versions.
 
 The phone refuses, you want updates without a store, or you want to check the file? See
 [Installing and updating](docs/INSTALL.md).

@@ -9,7 +9,14 @@
 
 [Obtainium](https://github.com/ImranR98/Obtainium) і створений на його основі
 [Discoverium](https://github.com/cygnusx-1-org/Discoverium) встановлюють застосунки просто зі сторінки, де їх публікує
-автор, і повідомляють про нові версії. У будь-якому з них торкніться **Add App**, вставте цю адресу й додайте застосунок:
+автор, і повідомляють про нові версії. На телефоні торкніться значка тієї програми, яку маєте, і додайте застосунок:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Додати в Obtainium" src="https://img.shields.io/badge/%D0%B4%D0%BE%D0%B4%D0%B0%D1%82%D0%B8%20%D0%B2-Obtainium-6438B5?style=for-the-badge&logo=obtainium&logoColor=white"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/YellowHearth1/TouchVeto"><img alt="Додати в Discoverium" src="https://img.shields.io/badge/%D0%B4%D0%BE%D0%B4%D0%B0%D1%82%D0%B8%20%D0%B2-Discoverium-921658?style=for-the-badge"></a>
+
+Обидва значки ведуть за тим самим посиланням; якщо у вас є обидві програми, Android запитає, яку відкрити. Посилання йде
+через сторінку автора Obtainium, бо GitHub не дозволяє посиланням відкривати застосунки. Якщо нічого не відкрилося,
+натисніть кнопку на тій сторінці. Без значка: торкніться **Add App** (**Додати**) і вставте цю адресу:
 
 ```text
 https://github.com/YellowHearth1/TouchVeto
