@@ -1,0 +1,19 @@
+# Third-party notices
+
+TouchVeto itself is licensed under [Apache-2.0](LICENSE). The only third-party files copied into this
+repository are the Gradle wrapper, three icons and one picture.
+
+The picture `docs/img/support-ukraine.jpeg` at the top of the README is not a part of the app. The licence of this
+repository does not cover it: the rights belong to its author.
+
+| Component | Where it is used | Licence |
+|---|---|---|
+| AndroidX: Activity, Lifecycle, Compose UI and Material 3 (The Android Open Source Project) | in the app | Apache-2.0 |
+| Kotlin standard library (JetBrains) | in the app | Apache-2.0 |
+| kotlinx.coroutines (JetBrains) | in the app | Apache-2.0 |
+| [Material Symbols](https://github.com/google/material-design-icons) (Google): `ic_arrow_back`, `ic_check`, `ic_close` in `app/src/main/res/drawable/` | in the app | Apache-2.0 |
+| Gradle wrapper (`gradlew`, `gradle/wrapper/`) | building | Apache-2.0 |
+| Android Gradle Plugin, Kotlin Compose compiler plugin | building | Apache-2.0 |
+| JUnit 4 | tests only, not in the app | EPL-1.0 |
+
+The full text of Apache-2.0 is in [LICENSE](LICENSE).

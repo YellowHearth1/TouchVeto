@@ -1,0 +1,21 @@
+A cracked or badly glued screen may press itself: the notification shade opens on its own, a video stops, taps land where nobody touched. TouchVeto makes the damaged spots deaf, and the rest of the screen works as before.
+
+What it does
+• Blocks touches in the spots you choose, in every app; on the lock screen, only the part of them in the status bar
+• Shows a sign on the lock screen after a ghost touch, so that you wait before typing the PIN
+• Keeps the notification shade closed when a ghost touch pulls it down
+• Finds the damaged spots: records the touches for a minute and shows which of them look like ghost touches
+• Keeps a journal of touches; tap one, and its place lights up on the screen
+• Protects the area around the front camera with one tap (on Android 9 and older, the middle of the top edge)
+• Can work only while the phone is on its side, for example for videos
+
+A way out stays open
+Spots take at most a fifth of the screen, and at least one navigation button stays free. On the lock screen and in the app itself only the status bar stays blocked, or the strip beside the camera when the phone is on its side, so that you can type your PIN and remove a spot. A large spot can still cover something you need in another app. To call an emergency number, lock the phone and tap “Emergency call”.
+
+Privacy
+No internet access, no ads, no data collection. The app needs the accessibility service only to lay invisible areas above the status bar. It cannot read what is on the screen. The time and place of the last blocked touches and of those from a search are kept on the phone; do not type your real PIN during a search.
+
+What it cannot do
+It does not repair the screen. A blocked spot does not react to your finger either. If a ghost touch slides down very fast, the shade may show for a moment before the app closes it.
+
+Needs Android 7.0 or newer. The app is experimental. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16.

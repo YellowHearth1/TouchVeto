@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Asks for no events and cannot read window content: it only places windows and closes the shade. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/service_description"
+    android:summary="@string/service_summary"
+    android:settingsActivity="org.neocities.yellowhearth1.touchveto.MainActivity" />

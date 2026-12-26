@@ -1,0 +1,9 @@
+First public version.
+
+• Blocks ghost touches in the spots you choose (on the lock screen, in the status bar)
+• Shows a sign on the lock screen after a ghost touch
+• Keeps the notification shade closed when a ghost touch pulls it down
+• Finds the damaged spots and keeps a journal of touches, short ones too
+• Works on Android 7.0 and newer
+
+Alpha version: tried on one real phone, a Pixel 6 Pro with GrapheneOS, and on emulators.

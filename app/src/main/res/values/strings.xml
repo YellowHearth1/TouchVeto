@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One name in every language. -->
+    <string name="app_name" translatable="false">TouchVeto</string>
+    <string name="service_summary">Ghost touch blocker</string>
+    <string name="service_description">Blocks touches on the damaged spots of the screen and closes the notification shade when a ghost touch opens it. It cannot read what is on the screen and has no internet access.</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="guard_switch">Block ghost touches</string>
+    <string name="protection_not_allowed">Not working yet: Android needs your permission first.</string>
+    <string name="protection_off">The protection is off. The whole screen reacts to touches.</string>
+    <string name="protection_no_spots">The protection is on, but no spots are protected yet. Find the damaged spots or protect the camera area.</string>
+    <string name="setup">Allow the protection</string>
+    <string name="setup_open">Open accessibility settings</string>
+    <string name="setup_open_details">Choose “%s” there and turn it on</string>
+    <string name="setup_restricted">Android says “Restricted setting”?</string>
+    <string name="setup_restricted_details">Tap here, then ⋮ in the corner and “Allow restricted settings”. After that, open the accessibility settings again</string>
+    <string name="spots">Protected spots</string>
+    <string name="spots_highlighted">While this app is open, these places are highlighted on the screen.</string>
+    <string name="spot_details">Change the size or remove</string>
+    <string name="search">Search and journal</string>
+    <string name="find_spots">Find damaged spots</string>
+    <string name="find_spots_details">Records the touches on the screen for a minute</string>
+    <string name="add_camera">Protect the camera area</string>
+    <string name="add_camera_details">The edge of the screen on both sides of the front camera</string>
+    <string name="journal_details">Touches that were blocked or found</string>
+    <string name="when_to_protect">When to protect</string>
+    <string name="landscape_only">Only when the phone is on its side</string>
+    <string name="landscape_only_on">While you hold it upright, the spots react to touches</string>
+    <string name="landscape_only_off">Now the spots are protected in every position</string>
+    <string name="close_shade">Keep notifications from opening over videos</string>
+    <string name="close_shade_details">When the phone is on its side, the top edge does not react to touches</string>
+    <string name="sign">Sign on the lock screen</string>
+    <string name="sign_details">After a touch on a protected spot, it asks you to wait before you type the PIN</string>
+    <string name="sign_text">The screen pressed itself. Wait a moment</string>
+    <string name="spot_hint">The highlighted area on the screen does not react to touches. Make it a little larger than the damaged spot.</string>
+    <string name="spot_map">Picture of the phone with this spot</string>
+    <string name="spot_smaller">Smaller</string>
+    <string name="spot_larger">Larger</string>
+    <string name="spot_exact">Set the edges exactly</string>
+    <string name="spot_exact_details">A slider for each edge of the area</string>
+    <string name="spot_edges">Edges of the area</string>
+    <string name="edge_left">Left edge</string>
+    <string name="edge_right">Right edge</string>
+    <string name="edge_top">Top edge</string>
+    <string name="edge_bottom">Bottom edge</string>
+    <string name="spot_remove">Remove this spot</string>
+    <string name="spot_remove_title">Remove this spot?</string>
+    <string name="spot_remove_text">The screen will react to touches there again. The journal stays.</string>
+    <string name="spot_remove_button">Remove</string>
+    <string name="too_much">Not everything was blocked: the phone would become hard to use. Block only the places you are sure about.</string>
+    <string name="scan_get_ready">Hold the phone by its sides</string>
+    <string name="scan_recording">Tilt and turn the phone and press the lower half as if you were typing. Do not touch the upper half.</string>
+    <string name="scan_no_secrets">Do not type your real PIN or a password: the search writes down where you press.</string>
+    <string name="scan_stop">Stop</string>
+    <string name="scan_nothing">No touches this time. Try again when the screen presses itself again, or protect the camera area. If a touch is stuck right now, turn the screen off and on first.</string>
+    <string name="scan_result_hint">The dots look like ghost touches, the rings like touches of your finger. In the journal you can correct this and block the places.</string>
+    <string name="scan_show">Show in the journal</string>
+    <string name="journal">Touch journal</string>
+    <string name="journal_clear">Clear</string>
+    <string name="journal_empty">Nothing here yet. The journal keeps the touches in the protected spots and those found by the search for damaged spots. Android does not show it touches in other apps.</string>
+    <string name="journal_hint">Tap a touch to light up its place on the screen. Tick the touches you did not make. The highlighted areas are already protected.</string>
+    <string name="journal_block">Block the ticked places</string>
+    <string name="journal_all_blocked">All ticked places are blocked</string>
+    <string name="journal_none_ticked">Nothing is ticked</string>
+    <string name="journal_guard_off">The protection is off</string>
+    <string name="journal_clear_title">Clear the journal?</string>
+    <string name="journal_clear_text">All recorded touches will be removed. The protected spots stay.</string>
+    <string name="journal_map">Picture of the phone with the recorded touches</string>
+    <string name="touch_seconds">%.1f s</string>
+    <string name="touch_short">under 0.1 s</string>
+    <string name="touch_no_end">end not recorded</string>
+    <string name="touch_still">did not move</string>
+    <string name="touch_moved">moved</string>
+    <string name="touch_blocked">blocked</string>
+    <string name="touch_scanned">found by the search</string>
+    <string name="touch_false">%s: a ghost touch</string>
+    <plurals name="protection_working">
+        <item quantity="one">Working. %d touch blocked since the last start.</item>
+        <item quantity="other">Working. %d touches blocked since the last start.</item>
+    </plurals>
+    <plurals name="scan_found">
+        <item quantity="one">%d touch recorded</item>
+        <item quantity="other">%d touches recorded</item>
+    </plurals>
+    <string-array name="places">
+        <item>Top left</item>
+        <item>Top middle</item>
+        <item>Top right</item>
+        <item>Middle left</item>
+        <item>Center</item>
+        <item>Middle right</item>
+        <item>Bottom left</item>
+        <item>Bottom middle</item>
+        <item>Bottom right</item>
+    </string-array>
+    <string-array name="spots">
+        <item>Spot at the top left</item>
+        <item>Spot at the top, in the middle</item>
+        <item>Spot at the top right</item>
+        <item>Spot in the middle left</item>
+        <item>Spot in the center</item>
+        <item>Spot in the middle right</item>
+        <item>Spot at the bottom left</item>
+        <item>Spot at the bottom, in the middle</item>
+        <item>Spot at the bottom right</item>
+    </string-array>
+</resources>

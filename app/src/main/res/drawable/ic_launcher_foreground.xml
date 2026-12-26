@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top corner of a screen, a burnt area in it and a red dot: the unwanted touch. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Burnt area -->
+    <path
+        android:fillColor="#FFD9C3AE"
+        android:pathData="M37,69 V49 A12,12 0 0 1 49,37 H69 A32,32 0 0 1 37,69 Z" />
+    <!-- Edge of the screen -->
+    <path
+        android:pathData="M37,76 V49 A12,12 0 0 1 49,37 H76"
+        android:strokeWidth="5"
+        android:strokeColor="#FF1F2933"
+        android:strokeLineCap="round" />
+    <!-- Unwanted touch -->
+    <path
+        android:fillColor="#FFE5322D"
+        android:pathData="M51,44.5 a6.5,6.5 0 1 0 0.01,0 Z" />
+</vector>

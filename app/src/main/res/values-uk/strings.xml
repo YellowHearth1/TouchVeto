@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_summary">Захист від хибних дотиків</string>
+    <string name="service_description">Блокує дотики в пошкоджених місцях екрана й закриває панель сповіщень, якщо її відкрив хибний дотик. Не може читати вміст екрана й не має доступу до інтернету.</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Скасувати</string>
+    <string name="close">Закрити</string>
+    <string name="guard_switch">Блокувати хибні дотики</string>
+    <string name="protection_not_allowed">Ще не працює: спершу потрібен ваш дозвіл в Android.</string>
+    <string name="protection_off">Захист вимкнено. На дотики реагує весь екран.</string>
+    <string name="protection_no_spots">Захист увімкнено, але захищених місць ще немає. Знайдіть пошкоджені місця або захистіть ділянку камери.</string>
+    <string name="setup">Дозвольте захист</string>
+    <string name="setup_open">Відкрити налаштування доступності</string>
+    <string name="setup_open_details">Виберіть там «%s» і ввімкніть</string>
+    <string name="setup_restricted">Видно напис «Налаштування з обмеженнями»?</string>
+    <string name="setup_restricted_details">Торкніться тут, потім ⋮ у кутку й «Дозволити налаштування з обмеженнями». Після цього знову відкрийте налаштування доступності</string>
+    <string name="spots">Захищені місця</string>
+    <string name="spots_highlighted">Доки цей застосунок відкрито, ці місця підсвічено на екрані.</string>
+    <string name="spot_details">Змінити розмір або прибрати</string>
+    <string name="search">Пошук і журнал</string>
+    <string name="find_spots">Знайти пошкоджені місця</string>
+    <string name="find_spots_details">Хвилину записує дотики на екрані</string>
+    <string name="add_camera">Захистити ділянку камери</string>
+    <string name="add_camera_details">Край екрана обабіч передньої камери</string>
+    <string name="journal_details">Заблоковані й знайдені дотики</string>
+    <string name="when_to_protect">Коли захищати</string>
+    <string name="landscape_only">Лише коли телефон повернуто горизонтально</string>
+    <string name="landscape_only_on">У вертикальному положенні ці місця реагують на дотики</string>
+    <string name="landscape_only_off">Зараз місця захищено в будь-якому положенні</string>
+    <string name="close_shade">Не відкривати сповіщення поверх відео</string>
+    <string name="close_shade_details">Коли телефон повернуто горизонтально, верхній край екрана не реагує на дотики</string>
+    <string name="sign">Знак на екрані блокування</string>
+    <string name="sign_details">Після дотику до захищеного місця радить зачекати, перш ніж вводити PIN-код</string>
+    <string name="sign_text">Екран натискався сам. Зачекайте трохи</string>
+    <string name="spot_hint">Підсвічена ділянка на екрані не реагує на дотики. Зробіть її трохи більшою за пошкоджене місце.</string>
+    <string name="spot_map">Малюнок телефона з цим місцем</string>
+    <string name="spot_smaller">Зменшити</string>
+    <string name="spot_larger">Збільшити</string>
+    <string name="spot_exact">Задати межі точно</string>
+    <string name="spot_exact_details">Окремий повзунок для кожної межі ділянки</string>
+    <string name="spot_edges">Межі ділянки</string>
+    <string name="edge_left">Ліва межа</string>
+    <string name="edge_right">Права межа</string>
+    <string name="edge_top">Верхня межа</string>
+    <string name="edge_bottom">Нижня межа</string>
+    <string name="spot_remove">Прибрати це місце</string>
+    <string name="spot_remove_title">Прибрати це місце?</string>
+    <string name="spot_remove_text">Екран знову реагуватиме там на дотики. Журнал залишиться.</string>
+    <string name="spot_remove_button">Прибрати</string>
+    <string name="too_much">Заблоковано не все: інакше телефоном було б важко користуватися. Блокуйте лише ті місця, у яких ви впевнені.</string>
+    <string name="scan_get_ready">Візьміть телефон за бічні краї</string>
+    <string name="scan_recording">Нахиляйте й повертайте телефон, натискайте в нижній половині, ніби друкуєте. Верхньої половини не торкайтеся.</string>
+    <string name="scan_no_secrets">Не вводьте справжнього PIN-коду чи пароля: пошук записує, де ви натискаєте.</string>
+    <string name="scan_stop">Зупинити</string>
+    <string name="scan_nothing">Цього разу дотиків не було. Повторіть, коли екран знову натискатиметься сам, або захистіть ділянку камери. Якщо дотик залип, спершу вимкніть і ввімкніть екран.</string>
+    <string name="scan_result_hint">Крапки схожі на хибні дотики, кружечки — на дотики вашого пальця. У журналі це можна виправити й заблокувати місця.</string>
+    <string name="scan_show">Показати в журналі</string>
+    <string name="journal">Журнал дотиків</string>
+    <string name="journal_clear">Очистити</string>
+    <string name="journal_empty">Тут ще порожньо. Журнал зберігає дотики в захищених місцях і ті, що знайдено під час пошуку пошкоджених місць. Дотиків в інших застосунках Android йому не показує.</string>
+    <string name="journal_hint">Торкніться запису, щоб підсвітити його місце на екрані. Позначте дотики, яких ви не робили. Підсвічені ділянки вже захищено.</string>
+    <string name="journal_block">Заблокувати позначені місця</string>
+    <string name="journal_all_blocked">Усі позначені місця заблоковано</string>
+    <string name="journal_none_ticked">Нічого не позначено</string>
+    <string name="journal_guard_off">Захист вимкнено</string>
+    <string name="journal_clear_title">Очистити журнал?</string>
+    <string name="journal_clear_text">Усі записані дотики буде видалено. Захищені місця залишаться.</string>
+    <string name="journal_map">Малюнок телефона із записаними дотиками</string>
+    <string name="touch_seconds">%.1f с</string>
+    <string name="touch_short">менше ніж 0,1 с</string>
+    <string name="touch_no_end">кінець не записано</string>
+    <string name="touch_still">не рухався</string>
+    <string name="touch_moved">рухався</string>
+    <string name="touch_blocked">заблоковано</string>
+    <string name="touch_scanned">знайдено під час пошуку</string>
+    <string name="touch_false">%s: хибний дотик</string>
+    <plurals name="protection_working">
+        <item quantity="one">Працює. Від останнього запуску заблоковано %d дотик.</item>
+        <item quantity="few">Працює. Від останнього запуску заблоковано %d дотики.</item>
+        <item quantity="many">Працює. Від останнього запуску заблоковано %d дотиків.</item>
+        <item quantity="other">Працює. Від останнього запуску заблоковано %d дотику.</item>
+    </plurals>
+    <plurals name="scan_found">
+        <item quantity="one">Записано %d дотик</item>
+        <item quantity="few">Записано %d дотики</item>
+        <item quantity="many">Записано %d дотиків</item>
+        <item quantity="other">Записано %d дотику</item>
+    </plurals>
+    <string-array name="places">
+        <item>Угорі ліворуч</item>
+        <item>Угорі посередині</item>
+        <item>Угорі праворуч</item>
+        <item>Посередині ліворуч</item>
+        <item>У центрі</item>
+        <item>Посередині праворуч</item>
+        <item>Унизу ліворуч</item>
+        <item>Унизу посередині</item>
+        <item>Унизу праворуч</item>
+    </string-array>
+    <string-array name="spots">
+        <item>Місце вгорі ліворуч</item>
+        <item>Місце вгорі посередині</item>
+        <item>Місце вгорі праворуч</item>
+        <item>Місце посередині ліворуч</item>
+        <item>Місце в центрі</item>
+        <item>Місце посередині праворуч</item>
+        <item>Місце внизу ліворуч</item>
+        <item>Місце внизу посередині</item>
+        <item>Місце внизу праворуч</item>
+    </string-array>
+</resources>
