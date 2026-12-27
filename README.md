@@ -13,7 +13,8 @@
 
 <div align="center">
 
-<img src="docs/img/icon.svg" alt="TouchVeto icon: a burnt screen corner with a red dot" width="96">
+<img src="docs/img/icon.png" alt="TouchVeto icon: the corner of a screen with an orange paw print on it" width="96"><br>
+<sub>Icon by <a href="https://buffyhunter21.neocities.org/">BuffyHunter21</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, scaled down</sub>
 
 # TouchVeto
 
@@ -170,7 +171,7 @@ TalkBack read the pages of the app aloud.
 
 Not tried on the phone: an emergency call and two late corrections. The journal no longer loses short touches, and
 TalkBack is told whether a switch is on or off. Version 0.0.10 was tried only on emulators with Android 8.0 and 16. It
-no longer shows a message on the lock screen after a touch on a protected spot.
+has a new icon and no longer shows a message on the lock screen after a touch on a protected spot.
 
 0.0.9 has been on the phone only since 26 December 2026. Before that, 0.0.8 ran there for several days: it blocked
 hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open. 0.0.9
@@ -245,4 +246,6 @@ vulnerability.
 ## Licence
 
 [Apache-2.0](LICENSE): use, change and share it freely, keep the notices. The libraries inside are listed in
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The icon is a placeholder until an artist draws one.
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The icon is drawn by
+[BuffyHunter21](https://buffyhunter21.neocities.org/) and licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

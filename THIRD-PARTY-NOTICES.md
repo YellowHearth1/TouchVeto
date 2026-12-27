@@ -1,12 +1,19 @@
 # Third-party notices
 
 TouchVeto itself is licensed under [Apache-2.0](LICENSE). The only third-party files copied into this
-repository are the Gradle wrapper, three icons and one picture.
+repository are the Gradle wrapper, three small icons, the logo and one picture.
 
 The picture `docs/img/stand-with-ukraine.webp` at the top of the README is not a part of the app. It is drawn by
 [BuffyHunter21](https://buffyhunter21.neocities.org/) and licensed under CC BY 4.0
 (<https://creativecommons.org/licenses/by/4.0/>). Changes: scaled down and converted to WebP. The licence of this
 repository does not cover it.
+
+The logo of TouchVeto, the corner of a screen with an orange paw print, is drawn by
+[BuffyHunter21](https://buffyhunter21.neocities.org/) and licensed under CC BY 4.0
+(<https://creativecommons.org/licenses/by/4.0/>). It is `docs/img/icon.png` (scaled down) and the icon of the app:
+`ic_launcher_foreground` and `ic_launcher_monochrome` in `app/src/main/res/drawable/`. Changes in the app: traced as
+vector shapes, made smaller so that no launcher cuts it off, and a version in one color. The licence of this repository
+does not cover the logo.
 
 | Component | Where it is used | Licence |
 |---|---|---|
