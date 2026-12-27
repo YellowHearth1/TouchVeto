@@ -57,7 +57,7 @@ itself.**
 > [!CAUTION]
 > **This is an experimental project.** It is run by a person who is not a programmer and cannot
 > check the code by reading it — only by trying the program out. Things may break, change or
-> disappear between versions (the current one is 0.0.9, alpha). There is no warranty of any kind;
+> disappear between versions (the current one is 0.0.10, alpha). There is no warranty of any kind;
 > see [LICENSE](LICENSE).
 
 ## Is this your phone?
@@ -170,12 +170,15 @@ stayed closed. After unlocking, the spot was blocked in full again, also after a
 TalkBack read the pages of the app aloud.
 
 Not tried on the phone: an emergency call and two late corrections. The journal no longer loses short touches, and
-TalkBack is told whether a switch is on or off. Version 0.0.10 was tried only on emulators with Android 8.0 and 16. It
-has a new icon and no longer shows a message on the lock screen after a touch on a protected spot.
+TalkBack is told whether a switch is on or off.
 
-0.0.9 has been on the phone only since 26 December 2026. Before that, 0.0.8 ran there for several days: it blocked
-hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open. 0.0.9
-corrects that.
+**Version 0.0.10** has a new icon and no longer shows a message on the lock screen after a touch on a protected spot. It was
+installed on the same phone over 0.0.9: the spot was kept and still blocked, and the shade stayed closed. The lock screen
+without the message was tried only on emulators, with Android 8.0 and 16.
+
+0.0.9 was on the phone on 26 and 27 December 2026 and did not crash. Before that, 0.0.8 ran there for several days: it
+blocked hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open.
+0.0.9 corrected that.
 
 On the emulators, blocking, the lock screen with a PIN, the journal and the search worked. An emulator has no real glass
 and no changes made by phone makers, so Samsung, Xiaomi and other phones remain untested. Android 9 and 12 to 15 have

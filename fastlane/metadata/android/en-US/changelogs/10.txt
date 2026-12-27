@@ -1,4 +1,4 @@
 • The message on the lock screen is gone. It came up at almost every unlocking, although the protection already kept ghost touches away from the PIN
 • New icon, drawn by BuffyHunter21
 
-Alpha version: these changes were tried on an emulator only.
+Alpha version: installed on one real phone, a Pixel 6 Pro with GrapheneOS; the lock screen was tried only on emulators.

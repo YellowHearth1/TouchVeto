@@ -56,8 +56,8 @@ name another properties file, for the build and for `make_signing_key.py`.
 Check who signed an APK: `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`. Its SHA-256 digest
 is the fingerprint without colons. For a published build it must be the one in [INSTALL.md](INSTALL.md#is-the-file-genuine).
 
-Gradle always names the file `app-release.apk`. Rename it for the release, for example to `touchveto-v0.0.9.apk`: the tag is
-then `v0.0.9`, the same as the version of the app.
+Gradle always names the file `app-release.apk`. Rename it for the release, for example to `touchveto-v0.0.10.apk`: the tag is
+then `v0.0.10`, the same as the version of the app.
 
 ## Changing the key
 
