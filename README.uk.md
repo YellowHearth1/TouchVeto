@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://standforukraine.com/"><img src="docs/img/support-ukraine.jpeg" alt="Підтримай Україну" width="520"></a>
+  <a href="https://standforukraine.com/"><img src="docs/img/stand-with-ukraine.webp" alt="Stand with Ukraine: підтримай Україну" width="520"></a><br>
+  <sub>Авторка малюнка — <a href="https://buffyhunter21.neocities.org/">BuffyHunter21</a>, ліцензія <a href="https://creativecommons.org/licenses/by/4.0/deed.uk">CC BY 4.0</a>, розмір зменшено</sub>
 </p>
 
 <p align="center">

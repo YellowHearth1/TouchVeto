@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://standforukraine.com/"><img src="docs/img/support-ukraine.jpeg" alt="Support Ukraine" width="520"></a>
+  <a href="https://standforukraine.com/"><img src="docs/img/stand-with-ukraine.webp" alt="Stand with Ukraine" width="520"></a><br>
+  <sub>Drawing by <a href="https://buffyhunter21.neocities.org/">BuffyHunter21</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, scaled down</sub>
 </p>
 
 <p align="center">
