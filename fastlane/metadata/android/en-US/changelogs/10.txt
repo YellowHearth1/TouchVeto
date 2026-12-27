@@ -1,0 +1,3 @@
+• The message on the lock screen is gone. It came up at almost every unlocking, although the protection already kept ghost touches away from the PIN
+
+Alpha version: these changes were tried on an emulator only.

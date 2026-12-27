@@ -54,15 +54,6 @@ fun coversNow(settings: GuardSettings, state: ScreenState, shadeEdge: Float): Li
     return free.map { Cover(it, swallowsTouches = true) } + pictures.map { Cover(it, swallowsTouches = false) }
 }
 
-/**
- * The top of the sign [PressSign] in fractions of the screen, or null where it does not belong: it
- * is for typing the PIN, and only upright there is free room between the status bar and the clock.
- */
-fun signTop(settings: GuardSettings, state: ScreenState): Float? {
-    val upright = state.screen.quarterTurns == 0 && !state.screen.landscape
-    return state.edges.spare?.bottom?.takeIf { settings.enabled && settings.signWhenLocked && state.locked && upright }
-}
-
 /** These zones; one that would take the last button of a navigation [strip] is cut off before it. */
 private fun List<Zone>.leavingFree(strip: Zone): List<Zone> = fold(emptyList()) { kept, zone ->
     if ((kept + zone).leaveButtonIn(strip)) kept + zone else kept + listOfNotNull(zone.outside(strip))

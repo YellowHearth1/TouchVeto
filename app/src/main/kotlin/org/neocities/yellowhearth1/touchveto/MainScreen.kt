@@ -123,13 +123,5 @@ private fun TimeRows(store: GuardStore, settings: GuardSettings) = RowGroup(
                 settings.closeShadeInLandscape,
             ) { on -> store.change { old -> old.copy(closeShadeInLandscape = on) } }
         },
-        {
-            SwitchRow(
-                it,
-                stringResource(R.string.sign),
-                stringResource(R.string.sign_details),
-                settings.signWhenLocked,
-            ) { on -> store.change { old -> old.copy(signWhenLocked = on) } }
-        },
     ),
 )

@@ -29,9 +29,6 @@
     <string name="landscape_only_off">Зараз місця захищено в будь-якому положенні</string>
     <string name="close_shade">Не відкривати сповіщення поверх відео</string>
     <string name="close_shade_details">Коли телефон повернуто горизонтально, верхній край екрана не реагує на дотики</string>
-    <string name="sign">Знак на екрані блокування</string>
-    <string name="sign_details">Після дотику до захищеного місця радить зачекати, перш ніж вводити PIN-код</string>
-    <string name="sign_text">Екран натискався сам. Зачекайте трохи</string>
     <string name="spot_hint">Підсвічена ділянка на екрані не реагує на дотики. Зробіть її трохи більшою за пошкоджене місце.</string>
     <string name="spot_map">Малюнок телефона з цим місцем</string>
     <string name="spot_smaller">Зменшити</string>

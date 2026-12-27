@@ -143,10 +143,6 @@ blocked (with the phone on its side, the strip beside the camera), so that you c
 large spot can still cover something you need in another app, such as two rows of keys for dialing. To call an emergency
 number, lock the phone and tap **Emergency call**.
 
-**A sign asks you to wait.** While the screen presses itself, a PIN is easy to mistype. So after a touch on a protected
-spot the lock screen says “The screen pressed itself. Wait a moment”. The sign goes away after 10 seconds or when you
-unlock the phone. It makes no sound and takes no touches. To hide it, turn off **Sign on the lock screen**.
-
 ## What it cannot do
 
 - Help when ghost touches jump all over the screen, or when a large part of it is damaged.
@@ -160,9 +156,6 @@ unlock the phone. It makes no sound and takes no touches. To hide it, turn off *
 - Promise anything about a lock screen that is on its side: this was not tried on a real phone.
 - Block exactly a fifth with the phone on its side: **Keep notifications from opening over videos** adds a narrow
   strip (10 dp) along the top edge.
-- Tell exactly when a ghost touch ends. The sign on the lock screen may go away while a long one is still there, and your
-  own finger on a protected spot brings it up too. It is shown only while the phone is upright, and not for a touch that was there before the screen
-  turned on.
 - Move a touch. If the glass itself reports your finger in the wrong place, no app can correct that.
 - Know where the maker of your phone has put the navigation buttons. TouchVeto keeps one free by the layout of Android
   itself; another layout may differ.
@@ -172,12 +165,12 @@ unlock the phone. It makes no sound and takes no touches. To hide it, turn off *
 
 **Version 0.0.9 was tried on a Google Pixel 6 Pro with GrapheneOS (Android 17)**, the only real device, and on emulators
 with Android 7.0, 8.0, 10, 11 and 16. On the phone, a finger kept working beside a simulated stuck touch and the shade
-stayed closed. The sign appeared on the lock screen and on the password page, and after unlocking the spot was blocked
-in full again, also after a restart. The search and the switch of the sign worked, and TalkBack read the pages of the
-app aloud.
+stayed closed. After unlocking, the spot was blocked in full again, also after a restart. The search worked, and
+TalkBack read the pages of the app aloud.
 
-Not tried on the phone: an emergency call, the sign in light colors, and two late corrections. The journal no longer
-loses short touches, and TalkBack is told whether a switch is on or off.
+Not tried on the phone: an emergency call and two late corrections. The journal no longer loses short touches, and
+TalkBack is told whether a switch is on or off. Version 0.0.10 was tried only on emulators with Android 8.0 and 16. It
+no longer shows a message on the lock screen after a touch on a protected spot.
 
 0.0.9 has been on the phone only since 26 December 2026. Before that, 0.0.8 ran there for several days: it blocked
 hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open. 0.0.9
@@ -198,7 +191,7 @@ The app installs on Android 7.0 and newer. Blocking works the same way everywher
 |---|---|
 | 12 and older | The app has no language setting of its own and follows the language of the phone. |
 | 11 and older | The colors are plain light or dark ones, not those of your wallpaper. |
-| 10 and 11 | Touches exactly in the camera hole go to Android itself: they press nothing, but the search, the journal and the sign do not see them. |
+| 10 and 11 | Touches exactly in the camera hole go to Android itself: they press nothing, but the search and the journal do not see them. |
 | 9 and older | Android does not tell where the camera hole is: **Protect the camera area** takes the middle of the top edge. If the camera is in a corner, use **Find damaged spots**. |
 | 9 and older | On a phone with a notch or a camera hole that lies on its side, spots beside it are not blocked on the lock screen and in TouchVeto itself. In other apps they are. |
 | 9 and older | Phones usually have no dark theme, so the pages of the app are light. |

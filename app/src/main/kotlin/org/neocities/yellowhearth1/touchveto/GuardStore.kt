@@ -15,7 +15,6 @@ data class GuardSettings(
     val enabled: Boolean = true,
     val landscapeOnly: Boolean = false,
     val closeShadeInLandscape: Boolean = true,
-    val signWhenLocked: Boolean = true,
     val zones: List<Zone> = emptyList(),
 )
 
@@ -80,7 +79,6 @@ class GuardStore(always: Context, unlocked: Context) {
             putBoolean(ENABLED, current.enabled)
             putBoolean(LANDSCAPE_ONLY, current.landscapeOnly)
             putBoolean(CLOSE_SHADE, current.closeShadeInLandscape)
-            putBoolean(SIGN, current.signWhenLocked)
             putString(ZONES, current.zones.encode())
         }
     }
@@ -97,7 +95,6 @@ class GuardStore(always: Context, unlocked: Context) {
             enabled = preferences.getBoolean(ENABLED, defaults.enabled),
             landscapeOnly = preferences.getBoolean(LANDSCAPE_ONLY, defaults.landscapeOnly),
             closeShadeInLandscape = preferences.getBoolean(CLOSE_SHADE, defaults.closeShadeInLandscape),
-            signWhenLocked = preferences.getBoolean(SIGN, defaults.signWhenLocked),
             // Without the cut, change() would refuse to remove zones one by one while the rest is too big.
             zones = decodeZones(preferences.getString(ZONES, null).orEmpty()).cutToLimit(),
         )
@@ -107,7 +104,6 @@ class GuardStore(always: Context, unlocked: Context) {
         const val ENABLED = "enabled"
         const val LANDSCAPE_ONLY = "landscape_only"
         const val CLOSE_SHADE = "close_shade_in_landscape"
-        const val SIGN = "sign_when_locked"
         const val ZONES = "zones"
         const val RECORDS = "records"
     }

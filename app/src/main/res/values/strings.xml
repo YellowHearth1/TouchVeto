@@ -31,9 +31,6 @@
     <string name="landscape_only_off">Now the spots are protected in every position</string>
     <string name="close_shade">Keep notifications from opening over videos</string>
     <string name="close_shade_details">When the phone is on its side, the top edge does not react to touches</string>
-    <string name="sign">Sign on the lock screen</string>
-    <string name="sign_details">After a touch on a protected spot, it asks you to wait before you type the PIN</string>
-    <string name="sign_text">The screen pressed itself. Wait a moment</string>
     <string name="spot_hint">The highlighted area on the screen does not react to touches. Make it a little larger than the damaged spot.</string>
     <string name="spot_map">Picture of the phone with this spot</string>
     <string name="spot_smaller">Smaller</string>

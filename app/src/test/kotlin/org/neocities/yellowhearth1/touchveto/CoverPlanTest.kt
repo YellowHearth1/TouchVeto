@@ -2,7 +2,6 @@ package org.neocities.yellowhearth1.touchveto
 
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,16 +53,6 @@ class CoverPlanTest {
     fun `on the lock screen only the status bar beside the camera stays covered`() {
         val bar = statusBar / 3120f
         assertEquals(listOf(camera.copy(bottom = bar)), swallowed(settings, upright.copy(locked = true)))
-    }
-
-    @Test
-    fun `the sign lies right below the status bar of a locked upright phone and nowhere else`() {
-        val locked = upright.copy(locked = true)
-        assertEquals(statusBar / 3120f, signTop(settings, locked))
-        assertNull(signTop(settings, upright))
-        assertNull(signTop(settings.copy(signWhenLocked = false), locked))
-        assertNull(signTop(settings.copy(enabled = false), locked))
-        for (turns in 1..3) assertNull(signTop(settings, state(turns).copy(locked = true)))
     }
 
     @Test

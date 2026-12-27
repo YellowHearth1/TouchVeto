@@ -44,9 +44,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val covers = mutableListOf<CoverView>()
     private var shadeClosing: Job? = null
-    private val pressSign = PressSign()
-    private var sign: View? = null
-    private var signHiding: Job? = null
 
     /** The covers as they were placed last; null while the service may have none. */
     private var placed: Placement? = null
@@ -60,8 +57,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
         /** The colour of the pictures of the spots, which are there while a page of this app is open. */
         val highlight: Int,
         val watchesOutside: Boolean,
-        /** Where the sign lies after a touch on a cover, see [signTop]. */
-        val signTop: Float?,
     )
 
     /** Locking and unlocking change which covers may swallow touches. */
@@ -154,7 +149,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
             screen = state.screen,
             highlight = if (state.editing) highlightColor() else Color.TRANSPARENT,
             watchesOutside = shadeClosing?.isActive == true,
-            signTop = signTop(guardStore.settings.value, state),
         )
         // Displays report a change several times a second while the refresh rate follows the content.
         if (next == placed) return
@@ -178,30 +172,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
             covers[index].touch.reachesShade = cover.reachesShade
             covers[index].touch.twin = if (toTwin == 0) null else covers[index + toTwin].touch
         }
-        updateSign()
-    }
-
-    /** Shows the sign after a touch on a cover and takes it away when its time is over. */
-    private fun updateSign() {
-        signHiding?.cancel()
-        val place = placed
-        val timeLeft = pressSign.timeLeft(SystemClock.uptimeMillis())
-        if (place?.signTop == null || timeLeft == 0L) {
-            sign?.let(windowManager::removeView)
-            sign = null
-            return
-        }
-        if (sign == null) {
-            sign = signView(this, place.screen.width).also {
-                // A window as large as its content gets 320 dp at most, too little for large fonts.
-                it.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-                windowManager.addView(it, signParams(it, (place.signTop * place.screen.height).roundToInt()))
-            }
-        }
-        signHiding = scope.launch {
-            delay(timeLeft)
-            updateSign()
-        }
     }
 
     private fun highlightColor() =
@@ -211,13 +181,11 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
         placed = null
         covers.forEach(::remove)
         covers.clear()
-        updateSign()
     }
 
     private fun remove(cover: CoverView) {
         windowManager.removeView(cover)
         cover.tracker.releaseAll(SystemClock.uptimeMillis())
-        pressSign.end(cover, SystemClock.uptimeMillis())
     }
 
     /** An invisible window that swallows the touches on it and writes them to the journal. */
@@ -254,23 +222,14 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
                     guardStore.blockedTouches.update { it + 1 }
                     touch.begin(event.y, SystemClock.uptimeMillis())
                     showOrHide()
-                    pressSign.begin(this, SystemClock.uptimeMillis())
                     // The lock screen can appear without a broadcast, for example while the phone
                     // starts. A key of the PIN hidden by a stale cover works from the second tap.
-                    post {
-                        placeCovers()
-                        updateSign()
-                    }
+                    post { placeCovers() }
                 }
 
-                MotionEvent.ACTION_UP -> {
-                    comeBack.run()
-                    pressSign.end(this, SystemClock.uptimeMillis())
-                    updateSign()
-                }
+                MotionEvent.ACTION_UP -> comeBack.run()
 
                 MotionEvent.ACTION_CANCEL -> {
-                    pressSign.end(this, SystemClock.uptimeMillis())
                     val taken = touch.lose(event.y, SystemClock.uptimeMillis())
                     showOrHide()
                     if (taken) keepShadeClosed()
@@ -356,26 +315,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
         if (androidVersion.measuresScreen) fitInsetsTypes = 0
         reachUnderCamera()
         title = "TouchVeto"
-    }
-
-    /** Under the status bar, in the middle; it takes no touches, so the PIN is typed as without it. */
-    private fun signParams(sign: View, statusBar: Int) = WindowManager.LayoutParams(
-        sign.measuredWidth,
-        sign.measuredHeight,
-        0,
-        minOf(statusBar, (SIGN_LOWEST_DP * resources.displayMetrics.density).roundToInt() - sign.measuredHeight),
-        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-            WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-        PixelFormat.TRANSLUCENT,
-    ).apply {
-        gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-        if (androidVersion.measuresScreen) fitInsetsTypes = 0
-        reachUnderCamera()
-        windowAnimations = android.R.style.Animation_Toast
-        title = "TouchVeto sign"
     }
 
     private companion object {

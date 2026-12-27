@@ -24,7 +24,6 @@ for the tools.
 | `app/src/main/kotlin/…/GuardService.kt` | the service: windows over the spots, closing the shade |
 | `…/CoverTouch.kt` | one touch on a window: when the window steps aside so that the shade cannot take the touch |
 | `…/CoverPlan.kt` | what is covered now: the pure rules that keep the person from being locked out |
-| `…/PressSign.kt` | the sign on the lock screen that the screen has pressed itself: how long it stays, how it looks |
 | `…/AndroidVersion.kt` | what each version of Android can do, from 7.0 (API 24) on; every branch by version asks here |
 | `…/Zone.kt` | rectangles in fractions of the upright screen, joining, the limit |
 | `…/TouchRecord.kt`, `TouchJournal.kt` | the journal and the guess whether a touch is false |

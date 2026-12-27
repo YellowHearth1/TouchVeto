@@ -2,7 +2,6 @@ A cracked or badly glued screen may press itself: the notification shade opens o
 
 What it does
 • Blocks touches in the spots you choose, in every app; on the lock screen, only the part of them in the status bar
-• Shows a sign on the lock screen after a ghost touch, so that you wait before typing the PIN
 • Keeps the notification shade closed when a ghost touch pulls it down
 • Finds the damaged spots: records the touches for a minute and shows which of them look like ghost touches
 • Keeps a journal of touches; tap one, and its place lights up on the screen
