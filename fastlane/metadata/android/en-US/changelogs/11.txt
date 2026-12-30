@@ -1,4 +1,6 @@
-• Fingers on the sides and at the bottom of the screen are no longer taken for ghost touches
-• Two searches without a time limit: hands-off, while the phone lies there, and by hand, while you shake and press it
-• The shade no longer stays open when a ghost touch pulls it down and does not end at once
-• With the phone on its side, the shade opens from the top edge again: the setting that blocked the whole edge is gone, your protected spots stay
+• Fingers on the sides and at the bottom are no longer taken for ghost touches
+• Two searches without a time limit: hands-off, while the phone lies still, and by hand, while you shake and press it
+• The shade no longer stays open after a ghost touch that pulls it down and is held
+• With the phone on its side, your swipe opens the shade again: the setting that blocked that edge is gone
+
+Alpha: tried with simulated touches on one Pixel 6 Pro and on emulators with Android 8.0, 10, 11 and 16.
