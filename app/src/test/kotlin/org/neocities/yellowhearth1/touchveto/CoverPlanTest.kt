@@ -42,7 +42,7 @@ class CoverPlanTest {
     )
 
     private fun swallowed(settings: GuardSettings, state: ScreenState) =
-        coversNow(settings, state, SHADE_EDGE).filter { it.swallowsTouches }.map { it.zone }
+        coversNow(settings, state).filter { it.swallowsTouches }.map { it.zone }
 
     @Test
     fun `an unlocked phone has every zone covered`() {
@@ -57,7 +57,7 @@ class CoverPlanTest {
 
     @Test
     fun `in the app the zones are shown whole and block no buttons`() {
-        val covers = coversNow(settings, upright.copy(editing = true), SHADE_EDGE)
+        val covers = coversNow(settings, upright.copy(editing = true))
         assertEquals(settings.zones, covers.filter { !it.swallowsTouches }.map { it.zone })
         assertEquals(listOf(camera.copy(bottom = statusBar / 3120f)), covers.filter { it.swallowsTouches }.map { it.zone })
     }
@@ -77,19 +77,19 @@ class CoverPlanTest {
     }
 
     @Test
-    fun `on its side the zones move and the top edge is covered`() {
-        assertEquals(
-            listOf(Zone(0f, 0f, 1f, SHADE_EDGE), camera.rotated(1), pinKey.rotated(1)),
-            swallowed(settings, state(turns = 1)),
-        )
-        assertEquals(2, swallowed(settings.copy(closeShadeInLandscape = false), state(turns = 1)).size)
+    fun `on its side the zones move and the healthy top edge still opens the shade`() {
+        for (turns in listOf(1, 3)) {
+            val covers = swallowed(settings, state(turns))
+            assertEquals(listOf(camera.rotated(turns), pinKey.rotated(turns)), covers)
+            assertTrue(covers.none { it.top == 0f })
+        }
     }
 
     @Test
     fun `nothing is covered upright when only the side position is protected`() {
         val sideOnly = settings.copy(landscapeOnly = true)
         assertTrue(swallowed(sideOnly, upright).isEmpty())
-        assertEquals(3, swallowed(sideOnly, state(turns = 3)).size)
+        assertEquals(2, swallowed(sideOnly, state(turns = 3)).size)
     }
 
     @Test
@@ -100,9 +100,9 @@ class CoverPlanTest {
 
     @Test
     fun `only covers near the top edge keep the shade closed`() {
-        assertEquals(listOf(true, false), coversNow(settings, upright, SHADE_EDGE).map { it.reachesShade })
-        // On its side, the camera is at the left edge and the healthy long edge is at the top.
-        assertEquals(listOf(true, false, false), coversNow(settings, state(turns = 1), SHADE_EDGE).map { it.reachesShade })
+        assertEquals(listOf(true, false), coversNow(settings, upright).map { it.reachesShade })
+        // On its side, the camera is at the left edge, far from the top one.
+        assertTrue(coversNow(settings, state(turns = 1)).none { it.reachesShade })
     }
 
     @Test
@@ -115,7 +115,7 @@ class CoverPlanTest {
         assertEquals(listOf(crack), swallowed(sideOf(crack), upright))
     }
 
-    private fun sideOf(zone: Zone) = GuardSettings(zones = listOf(zone), closeShadeInLandscape = false)
+    private fun sideOf(zone: Zone) = GuardSettings(zones = listOf(zone))
 
     @Test
     fun `no set of spots locks the person out, however the phone is turned`() {
@@ -129,10 +129,7 @@ class CoverPlanTest {
                 val covers = swallowed(GuardSettings(zones = zones), state)
                 val what = "$zones, turned $turns, buttons $buttons, locked $locked"
                 assertTrue("no button left: $what", state.edges.navigation.all { hasFreeButton(it, covers) })
-                if (locked) {
-                    val shadeStrip = Zone(0f, 0f, 1f, SHADE_EDGE)
-                    assertTrue("lock screen covered: $what", covers.all { it == shadeStrip || state.edges.spare!!.covers(it) })
-                }
+                if (locked) assertTrue("lock screen covered: $what", covers.all { state.edges.spare!!.covers(it) })
             }
         }
     }
@@ -200,13 +197,9 @@ class CoverPlanTest {
 
     @Test
     fun `a touch beside the covers or on the picture of a spot is not on a cover`() {
-        val covers = coversNow(settings, upright.copy(editing = true), SHADE_EDGE)
+        val covers = coversNow(settings, upright.copy(editing = true))
         assertTrue(covers.hold(720f, 20f, upright.screen))
         assertFalse(covers.hold(720f, 1700f, upright.screen))
         assertFalse(covers.hold(100f, 20f, upright.screen))
-    }
-
-    private companion object {
-        const val SHADE_EDGE = 0.02f
     }
 }

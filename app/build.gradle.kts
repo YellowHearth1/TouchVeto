@@ -36,8 +36,8 @@ android {
         // screen can read them after a restart.
         minSdk = 24
         targetSdk = 37
-        versionCode = 10
-        versionName = "0.0.10"
+        versionCode = 11
+        versionName = "0.0.11"
     }
 
     // A list of the libraries that is encrypted for Google Play only; nobody else could check it.

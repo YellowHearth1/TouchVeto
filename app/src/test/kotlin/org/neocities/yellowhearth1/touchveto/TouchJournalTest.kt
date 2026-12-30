@@ -62,6 +62,33 @@ class TouchJournalTest {
     }
 
     @Test
+    fun `the finger on the stop button is not a finding, a fault that ended earlier is`() = runTest {
+        val journal = journal()
+        val tracker = TouchTracker(journal, blocked = false)
+        tracker.down(0, point, time = 1_000)
+        tracker.up(0, time = 1_100)
+        tracker.down(0, TouchPoint(0.5f, 0.3f), time = 5_000)
+        tracker.up(0, time = 5_080)
+        assertEquals(2, tracker.written.value)
+        tracker.dropLast(time = 5_090)
+        assertEquals(listOf(point), journal.records.value.map { it.point })
+        assertEquals(1, tracker.written.value)
+        // A screen reader presses the button without a touch.
+        tracker.dropLast(time = 9_000)
+        assertEquals(1, journal.records.value.size)
+    }
+
+    @Test
+    fun `while nobody touches the phone every touch is false, but not the hand that comes back`() = runTest {
+        val finger = TouchPoint(0.5f, 0.7f)
+        val journal = journal(
+            listOf(500L, 1_000L, 7_900L, 8_000L).mapIndexed { i, at -> TouchRecord(i + 1L, at, finger, 80) }.encodeRecords(),
+        )
+        journal.markFalse(from = 1_000, until = 8_000)
+        assertEquals(listOf(null, true, true, null), journal.records.value.map { it.marked })
+    }
+
+    @Test
     fun `a touch held before the recording starts is written when it does`() = runTest {
         val journal = journal()
         val tracker = TouchTracker(journal, blocked = false, recording = false)

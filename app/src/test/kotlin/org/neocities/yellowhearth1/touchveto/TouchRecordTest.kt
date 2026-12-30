@@ -23,10 +23,29 @@ class TouchRecordTest {
         assertFalse(touch(0.5f, 0.7f, 5_000, travel = 0.01f).looksFalse)
     }
 
+    /** A person ran a finger along the curved edges of a healthy glass, and every touch was called false. */
     @Test
-    fun `a long press in the lower half is not taken for a fault`() {
-        assertFalse(touch(0.5f, 0.7f, 5_000).looksFalse)
+    fun `fingers on the edges that hands hold are not taken for a fault`() {
+        for (along in listOf(0.001f, 0.1f, 0.5f, 0.9f, 1f)) {
+            assertFalse(touch(1f, along, 100).looksFalse)
+            assertFalse(touch(0f, along, 200).looksFalse)
+            assertFalse(touch(along, 1f, 100).looksFalse)
+            // A hand may rest there as long as it holds the phone.
+            assertFalse(touch(0.02f, along, 60_000).looksFalse)
+            assertFalse(touch(0.98f, along, 60_000).looksFalse)
+        }
+    }
+
+    @Test
+    fun `a firm press is a finger, but nobody keeps still for five seconds`() {
+        assertFalse(touch(0.5f, 0.3f, 3_000).looksFalse)
         assertTrue(touch(0.5f, 0.3f, 5_000).looksFalse)
+        assertTrue(touch(0.5f, 0.7f, 5_000).looksFalse)
+    }
+
+    @Test
+    fun `a finger still on the glass is not called false before it has been held long`() {
+        assertFalse(touch(0.5f, 0.3f, null).looksFalse)
     }
 
     @Test

@@ -1,5 +1,7 @@
 package org.neocities.yellowhearth1.touchveto
 
+import kotlinx.coroutines.delay
+
 /**
  * What one cover does with the touch on it; the window only carries it out. Times are in
  * milliseconds of one clock.
@@ -53,3 +55,26 @@ class CoverTouch(private val swipe: Float) {
         const val RETURN_MS = 100L
     }
 }
+
+/**
+ * Closes the shade that a false touch pulls down. The status bar follows the touch as long as it is
+ * held and opens the shade again, and nobody tells when it ends. So this goes on until it is cancelled:
+ * often at first, for a swipe is short, then less often, for a stuck touch may stay for minutes.
+ *
+ * @param untilStopped false to end after the time of a swipe.
+ */
+suspend fun closeAgainAndAgain(untilStopped: Boolean, close: () -> Unit) {
+    repeat(QUICK_CLOSINGS) {
+        close()
+        delay(QUICK_INTERVAL_MS)
+    }
+    while (untilStopped) {
+        close()
+        delay(SLOW_INTERVAL_MS)
+    }
+}
+
+/** Together 1.5 s, longer than a swipe. */
+private const val QUICK_CLOSINGS = 15
+private const val QUICK_INTERVAL_MS = 100L
+private const val SLOW_INTERVAL_MS = 500L

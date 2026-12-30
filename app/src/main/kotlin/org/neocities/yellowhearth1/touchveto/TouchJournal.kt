@@ -49,6 +49,13 @@ class TouchJournal(saved: String, scope: CoroutineScope, save: (String) -> Unit)
 
     fun mark(id: Long, isFalse: Boolean) = change(id) { it.copy(marked = isFalse) }
 
+    /** Marks the touches that began in this stretch of wall-clock time as false: nobody was near the phone. */
+    fun markFalse(from: Long, until: Long) = mutableRecords.update { records ->
+        records.map { if (it.startedAt in from until until) it.copy(marked = true) else it }
+    }
+
+    fun remove(id: Long) = mutableRecords.update { records -> records.filter { it.id != id } }
+
     fun clear() = mutableRecords.update { emptyList() }
 
     private fun change(id: Long, transform: (TouchRecord) -> TouchRecord) =
@@ -72,7 +79,14 @@ class TouchTracker(private val journal: TouchJournal, private val blocked: Boole
         var id: Long? = null
     }
 
+    private class Ended(val id: Long, val time: Long)
+
     private val held = mutableMapOf<Int, Held>()
+    private var ended: Ended? = null
+    private val mutableWritten = MutableStateFlow(0)
+
+    /** How many touches went to the journal, which itself keeps only the latest of them. */
+    val written: StateFlow<Int> get() = mutableWritten
 
     var recording = recording
         set(on) {
@@ -93,7 +107,20 @@ class TouchTracker(private val journal: TouchJournal, private val blocked: Boole
 
     fun up(pointer: Int, time: Long) {
         val touch = held.remove(pointer) ?: return
-        touch.id?.let { journal.end(it, time - touch.since, touch.travel) }
+        val id = touch.id ?: return
+        journal.end(id, time - touch.since, touch.travel)
+        ended = Ended(id, time)
+    }
+
+    /**
+     * Takes back the touch that has ended just now: a finger that pressed a button is no finding. A
+     * screen reader presses it without any touch, and then an earlier one stays.
+     */
+    fun dropLast(time: Long) {
+        val last = ended?.takeIf { time - it.time < JUST_NOW_MS } ?: return
+        ended = null
+        journal.remove(last.id)
+        mutableWritten.update { it - 1 }
     }
 
     /** Ends every touch, for a window that goes away and will not hear of their end. */
@@ -103,7 +130,13 @@ class TouchTracker(private val journal: TouchJournal, private val blocked: Boole
     fun forgetAll() = held.clear()
 
     private fun write(touch: Held) {
-        if (touch.id == null) touch.id = journal.begin(touch.start, blocked)
+        if (touch.id != null) return
+        touch.id = journal.begin(touch.start, blocked)
+        mutableWritten.update { it + 1 }
+    }
+
+    private companion object {
+        const val JUST_NOW_MS = 500L
     }
 }
 

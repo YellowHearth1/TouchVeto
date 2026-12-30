@@ -25,15 +25,15 @@ data class TouchRecord(
     /**
      * Whether the touch looks like a fault of the screen and not like a finger.
      *
-     * A finger never stays perfectly still for long, and it hardly ever hits the very last row of
-     * the screen. The faults measured on a Pixel 6 Pro did both. It is a guess the person can correct.
+     * A finger never stays perfectly still for long, and it hardly ever hits the very top row of the
+     * screen. The faults measured on a Pixel 6 Pro did both. At the other edges the place says nothing:
+     * hands hold the phone there, and curved glass feels them. It is a guess the person can correct.
      */
     val looksFalse: Boolean
         get() {
-            // In the lower half the scan asks for presses, so a long one there says nothing.
-            val held = point.y < 0.5f && (durationMs == null || durationMs >= LONG_HOLD_MS)
-            val atEdge = listOf(point.x, point.y).any { it < EDGE || it > 1 - EDGE }
-            return travel < STILL && (held || atEdge)
+            val whereHandsHold = point.x < HAND || point.x > 1 - HAND || point.y > 1 - HAND
+            val held = durationMs != null && durationMs >= LONG_HOLD_MS
+            return !whereHandsHold && travel < STILL && (held || point.y < TOP_ROW)
         }
 
     /**
@@ -45,8 +45,13 @@ data class TouchRecord(
 
     private companion object {
         const val STILL = 0.002f
-        const val EDGE = 0.005f
-        const val LONG_HOLD_MS = 2_000L
+        const val TOP_ROW = 0.005f
+
+        /** How far from the edge a palm or the fingers around the phone reach, about 3 mm at the sides. */
+        const val HAND = 0.04f
+
+        /** Longer than somebody presses a sore spot to provoke it. */
+        const val LONG_HOLD_MS = 5_000L
     }
 }
 

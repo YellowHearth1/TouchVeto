@@ -18,8 +18,10 @@
     <string name="spots_highlighted">Доки цей застосунок відкрито, ці місця підсвічено на екрані.</string>
     <string name="spot_details">Змінити розмір або прибрати</string>
     <string name="search">Пошук і журнал</string>
-    <string name="find_spots">Знайти пошкоджені місця</string>
-    <string name="find_spots_details">Хвилину записує дотики на екрані</string>
+    <string name="scan_hands_off">Пошук без рук</string>
+    <string name="scan_hands_off_details">Покладіть телефон: усе, що він відчує сам, — хибні дотики</string>
+    <string name="scan_by_hand">Пошук уручну</string>
+    <string name="scan_by_hand_details">Трусіть телефон і натискайте на болючі місця, скільки потрібно</string>
     <string name="add_camera">Захистити ділянку камери</string>
     <string name="add_camera_details">Край екрана обабіч передньої камери</string>
     <string name="journal_details">Заблоковані й знайдені дотики</string>
@@ -27,8 +29,6 @@
     <string name="landscape_only">Лише коли телефон повернуто горизонтально</string>
     <string name="landscape_only_on">У вертикальному положенні ці місця реагують на дотики</string>
     <string name="landscape_only_off">Зараз місця захищено в будь-якому положенні</string>
-    <string name="close_shade">Не відкривати сповіщення поверх відео</string>
-    <string name="close_shade_details">Коли телефон повернуто горизонтально, верхній край екрана не реагує на дотики</string>
     <string name="spot_hint">Підсвічена ділянка на екрані не реагує на дотики. Зробіть її трохи більшою за пошкоджене місце.</string>
     <string name="spot_map">Малюнок телефона з цим місцем</string>
     <string name="spot_smaller">Зменшити</string>
@@ -45,12 +45,17 @@
     <string name="spot_remove_text">Екран знову реагуватиме там на дотики. Журнал залишиться.</string>
     <string name="spot_remove_button">Прибрати</string>
     <string name="too_much">Заблоковано не все: інакше телефоном було б важко користуватися. Блокуйте лише ті місця, у яких ви впевнені.</string>
-    <string name="scan_get_ready">Візьміть телефон за бічні краї</string>
-    <string name="scan_recording">Нахиляйте й повертайте телефон, натискайте в нижній половині, ніби друкуєте. Верхньої половини не торкайтеся.</string>
+    <string name="scan_get_ready">Покладіть телефон і заберіть руки</string>
+    <string name="scan_leave_alone">Не торкайтеся телефона. Чекайте, скільки потрібно.</string>
+    <string name="scan_all_false">Кожен дотик, який зараз з\'явиться, — хибний. Щоб закінчити, торкніться «Готово», не беручи телефона в руки.</string>
+    <string name="scan_provoke">Трусіть і нахиляйте телефон, натискайте на болючі місця. Часу — скільки потрібно.</string>
+    <string name="scan_glass_mistaken">Позначка з\'являється там, де скло відчуває дотик. Якщо вона не під пальцем, помиляється саме скло. Може допомогти вимкнути й увімкнути екран або перезапустити телефон.</string>
     <string name="scan_no_secrets">Не вводьте справжнього PIN-коду чи пароля: пошук записує, де ви натискаєте.</string>
-    <string name="scan_stop">Зупинити</string>
+    <string name="scan_done">Готово</string>
     <string name="scan_nothing">Цього разу дотиків не було. Повторіть, коли екран знову натискатиметься сам, або захистіть ділянку камери. Якщо дотик залип, спершу вимкніть і ввімкніть екран.</string>
-    <string name="scan_result_hint">Крапки схожі на хибні дотики, кружечки — на дотики вашого пальця. У журналі це можна виправити й заблокувати місця.</string>
+    <string name="scan_no_ghosts">Жоден не схожий на хибний.</string>
+    <string name="scan_result_hands_off">Телефона тоді ніхто не торкався. У журналі можна переглянути ці місця й заблокувати їх.</string>
+    <string name="scan_result_by_hand">Крапки схожі на хибні дотики, кружечки — на дотики руки. Біля бічних країв і внизу, де телефон тримають, застосунок не вгадує: такі дотики позначте в журналі самі або скористайтеся пошуком без рук.</string>
     <string name="scan_show">Показати в журналі</string>
     <string name="journal">Журнал дотиків</string>
     <string name="journal_clear">Очистити</string>
@@ -82,6 +87,12 @@
         <item quantity="few">Записано %d дотики</item>
         <item quantity="many">Записано %d дотиків</item>
         <item quantity="other">Записано %d дотику</item>
+    </plurals>
+    <plurals name="scan_ghosts">
+        <item quantity="one">%d з них схожий на хибний.</item>
+        <item quantity="few">%d з них схожі на хибні.</item>
+        <item quantity="many">%d з них схожі на хибні.</item>
+        <item quantity="other">%d з них схожі на хибні.</item>
     </plurals>
     <string-array name="places">
         <item>Угорі ліворуч</item>

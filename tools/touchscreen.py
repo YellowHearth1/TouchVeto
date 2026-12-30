@@ -14,8 +14,12 @@ WINDOW = "TouchVeto"
 
 # The same rules as TouchRecord.looksFalse in the app.
 STILL = 0.002
+TOP_ROW = 0.005
+HAND = 0.04
+LONG_HOLD_SECONDS = 5.0
+
+# Windows are placed in whole pixels, so their sides may differ this much from the spot.
 EDGE = 0.005
-LONG_HOLD_SECONDS = 2.0
 
 # False touches wander around the fault, so touches this close belong to one place.
 PLACE_REACH = 0.04
@@ -172,9 +176,8 @@ def looks_false(touch):
     """The app's own guess for touches recorded while a person holds and presses the phone."""
     if touch.x is None or touch.y is None or touch.travel >= STILL:
         return False
-    held = touch.y < 0.5 and (touch.held or touch.seconds >= LONG_HOLD_SECONDS)
-    at_edge = any(value < EDGE or value > 1 - EDGE for value in (touch.x, touch.y))
-    return held or at_edge
+    where_hands_hold = touch.x < HAND or touch.x > 1 - HAND or touch.y > 1 - HAND
+    return not where_hands_hold and (touch.seconds >= LONG_HOLD_SECONDS or touch.y < TOP_ROW)
 
 
 def group_places(touches):
@@ -273,6 +276,14 @@ def uncovered(places, covers):
     active = [cover for cover in covers if cover.swallows]
     return [place for place in places if not any(
         cover.contains(place.left, place.top) and cover.contains(place.right, place.bottom) for cover in active)]
+
+
+def tap_points(cover):
+    """Points of a cover to tap: near its corners and in the middle."""
+    def between(low, high, part):
+        return low + (high - low) * part
+    parts = [(0.1, 0.1), (0.9, 0.1), (0.5, 0.5), (0.1, 0.9), (0.9, 0.9)]
+    return [(between(cover.left, cover.right, x), between(cover.top, cover.bottom, y)) for x, y in parts]
 
 
 def dump_places(places):

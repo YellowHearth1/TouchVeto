@@ -61,7 +61,10 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
 
     /** Locking and unlocking change which covers may swallow touches. */
     private val lockReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = placeCovers()
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_SCREEN_OFF) stopClosingShade()
+            placeCovers()
+        }
     }
 
     override fun onCreate() {
@@ -143,9 +146,8 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
     private fun placeCovers() {
         if (!connected) return
         val state = screenState(phoneScreen())
-        val shadeEdge = SHADE_EDGE_DP * resources.displayMetrics.density / state.screen.height
         val next = Placement(
-            covers = coversNow(guardStore.settings.value, state, shadeEdge),
+            covers = coversNow(guardStore.settings.value, state),
             screen = state.screen,
             highlight = if (state.editing) highlightColor() else Color.TRANSPARENT,
             watchesOutside = shadeClosing?.isActive == true,
@@ -209,7 +211,7 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
         override fun onTouchEvent(event: MotionEvent): Boolean {
             if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
                 val onCover = placed?.run { covers.hold(event.rawX, event.rawY, screen) } == true
-                if (!onCover) stopClosingShade()
+                if (!onCover) finishClosingShade()
                 return true
             }
             if (event.actionMasked == MotionEvent.ACTION_CANCEL && touch.reachesShade) {
@@ -253,18 +255,12 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
      *
      * Android watches such swipes above all windows: it cancels the touch here and hands it to the
      * status bar, which pulls the shade down (DisplayPolicy.requestTransientBars). No window can
-     * prevent that, but the cancelled touch tells that it happened. The status bar keeps following
-     * the touch for a while, so the shade is closed repeatedly, not once.
+     * prevent that, but the cancelled touch tells that it happened.
      */
     private fun keepShadeClosed() {
         shadeClosing?.cancel()
-        shadeClosing = scope.launch {
-            repeat(SHADE_CLOSINGS) {
-                closeShade()
-                delay(SHADE_CLOSING_INTERVAL_MS)
-            }
-            stopClosingShade()
-        }
+        // Before Android 12 the closing also closes other things, and no touch is taken away there.
+        shadeClosing = scope.launch { closeAgainAndAgain(untilStopped = androidVersion.closesShade, ::closeShade) }
         placeCovers()
     }
 
@@ -279,7 +275,16 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
         }
     }
 
-    /** Also called when the person touches the healthy screen: they may be opening the shade themselves. */
+    /**
+     * The person has touched the healthy screen and may be opening the shade. Android tells of a touch
+     * outside only when no other is held (InputDispatcher.findTouchedWindowTargets). So the false one
+     * is over, and closing once more is enough.
+     */
+    private fun finishClosingShade() {
+        if (shadeClosing?.isActive == true) closeShade()
+        stopClosingShade()
+    }
+
     private fun stopClosingShade() {
         val closing = shadeClosing ?: return
         shadeClosing = null
@@ -320,12 +325,6 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
     private companion object {
         const val HIGHLIGHT_ALPHA = 0.4f
 
-        /**
-         * A swipe from outside the screen begins in its first rows. A strip as high as the status
-         * bar would also cover the top buttons of video players.
-         */
-        const val SHADE_EDGE_DP = 10
-
         /** A little less than Android's own distance, after which it takes a touch for a swipe. */
         const val SHADE_SWIPE_DP = 20
 
@@ -337,9 +336,5 @@ class GuardService : AccessibilityService(), DisplayManager.DisplayListener {
 
         /** How often the service looks whether the bars of the system are there after a restart. */
         const val BARS_INTERVAL_MS = 1000L
-
-        /** Together 1.5 s: longer than a swipe, short enough not to fight the person's own one. */
-        const val SHADE_CLOSINGS = 15
-        const val SHADE_CLOSING_INTERVAL_MS = 100L
     }
 }

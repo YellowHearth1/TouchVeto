@@ -78,10 +78,16 @@ class Reading(unittest.TestCase):
 
 
 class Judging(unittest.TestCase):
-    def test_a_long_press_in_the_lower_half_is_a_finger(self):
-        self.assertFalse(ts.looks_false(ts.Touch(0.5, 0.8, seconds=5)))
-        self.assertTrue(ts.looks_false(ts.Touch(0.5, 0.2, seconds=5)))
+    def test_a_firm_press_is_a_finger_but_nobody_keeps_still_for_long(self):
+        self.assertFalse(ts.looks_false(ts.Touch(0.5, 0.2, seconds=3)))
+        self.assertTrue(ts.looks_false(ts.Touch(0.5, 0.8, seconds=5)))
         self.assertFalse(ts.looks_false(ts.Touch(None, None, seconds=5, held=True)))
+
+    def test_fingers_on_the_edges_that_hands_hold_are_not_false(self):
+        for x, y in ((0, 0.6), (1, 0.1), (1, 0.6), (0.4, 1), (0.02, 0.5), (1, 0)):
+            self.assertFalse(ts.looks_false(ts.Touch(x, y, seconds=0.1)), (x, y))
+            self.assertFalse(ts.looks_false(ts.Touch(x, y, seconds=60, held=True)), (x, y))
+        self.assertTrue(ts.looks_false(ts.Touch(0.57, 0, seconds=0.1)))
 
     def test_near_touches_are_one_place(self):
         touches = [ts.Touch(0.50, 0.0, 1), ts.Touch(0.9, 0.5, 1), ts.Touch(0.53, 0.01, 7), ts.Touch(0.56, 0.0, 2)]
@@ -145,6 +151,12 @@ class Covers(unittest.TestCase):
         self.assertEqual([], ts.uncovered(ts.within_bar([tall, low], bar), locked))
         self.assertEqual(1, len(ts.within_bar([tall, low], bar)))
 
+    def test_every_tap_of_the_check_lies_on_the_cover(self):
+        cover, = ts.read_covers(window("[457,0][979,173]", "1440, 3120", 0))
+        points = ts.tap_points(cover)
+        self.assertEqual(5, len(set(points)))
+        self.assertTrue(all(cover.contains(x, y) for x, y in points))
+
     def test_windows_of_other_apps_are_not_covers(self):
         self.assertEqual([], ts.read_covers(window("[0,0][9,9]", "10, 20", 0, package="org.example.other")))
 
@@ -169,7 +181,7 @@ class Doctor(unittest.TestCase):
             return mock.Mock(stdout=text, stderr="", returncode=0)
 
         with mock.patch.object(doctor, "run", fake), contextlib.redirect_stderr(io.StringIO()):
-            for what in ("side", "lock", "stuck"):
+            for what in ("side", "lock", "stuck", "taps"):
                 self.assertEqual(3, doctor.main(["verify", what]))
             self.assertEqual(3, doctor.main(["install", "--apk", __file__]))
         for word in ("keyevent", "am start", "user-rotation", "uinput", " install "):

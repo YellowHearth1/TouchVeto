@@ -2,7 +2,7 @@
 
 > Ghost touch blocker: a free, open-source Android app (Android 7.0 or newer, no root, no internet permission) for a damaged touchscreen that presses itself. The person marks the damaged spots, and touches there do nothing. It also closes the notification shade when a ghost touch pulls it down.
 
-It helps when ghost touches come from the same places: a burnt area, the edge near the camera hole, a screen that has come unglued. It does not help when they jump all over the screen, and it repairs nothing. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16, version 0.0.10 on the same phone and on emulators with Android 8.0 and 16; see “Tested on one phone only” in the README. Alpha version, written entirely by Claude.
+It helps when ghost touches come from the same places: a burnt area, the edge near the camera hole, a screen that has come unglued. It does not help when they jump all over the screen, and it repairs nothing. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16, version 0.0.10 on the same phone and on emulators with Android 8.0 and 16, version 0.0.11 only on that phone; see “Tested on one phone only” in the README. Alpha version, written entirely by Claude.
 
 ## Documentation
 

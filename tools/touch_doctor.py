@@ -12,6 +12,7 @@ Needs adb and Python 3.10 or newer, nothing else. The phone needs no root.
     touch_doctor.py verify side --allow rotate
     touch_doctor.py verify lock --allow lock
     touch_doctor.py verify stuck --allow touch
+    touch_doctor.py verify taps --allow touch
 
 Every step that changes something on the phone wants --allow with its name. Ask the person first.
 Exit status: 0 fine, 1 the protection does not work or something was not found, 2 wrong usage or
@@ -35,8 +36,7 @@ RECORDINGS = ROOT / "recordings"  # ignored by git
 APK = ROOT / "app/build/outputs/apk/release/app-release.apk"
 PHASES = {
     "still": (20, "Lay the phone on a table with the screen on and do not touch it."),
-    "moving": (45, "Hold the phone by its sides, tilt and turn it, and press the lower half as if you "
-                   "were typing. Do not touch the upper half. Do not type a PIN or a password."),
+    "moving": (45, "Shake and tilt the phone and press the sore spots. Do not type a PIN or a password."),
 }
 
 
@@ -211,7 +211,7 @@ def report(_args):
         return 1
     for number, place in enumerate(places, 1):
         print(f"{number}. {ts.describe(place)}")
-    print("\nIn the app: “Find damaged spots”, move the phone for a minute, “Show in the journal”, "
+    print("\nIn the app: “Search hands-off” or “Search by hand”, “Done”, “Show in the journal”, "
           "tap a touch to see its place and compare it with this list, tick the false ones, “Block the ticked places”.")
     if all(place.bottom < 0.06 and 0.2 < place.x < 0.8 for place in places):
         print("All places are at the top edge in the middle: if the camera hole is there too, "
@@ -448,11 +448,47 @@ def verify_stuck(phone, args):
     return status
 
 
+def verify_taps(phone, args):
+    ask_first(args, "touch", "the home screen will be opened and the protected spots tapped there. "
+                             "Nobody should use the phone meanwhile.")
+    if not phone.awake() or phone.locked():
+        raise Problem("The screen is off or locked. Ask the person to unlock the phone.")
+    # In TouchVeto itself only the status bar is blocked, so the spots are tapped outside of it.
+    phone.shell("cmd statusbar collapse; input keyevent HOME")
+    time.sleep(2)
+    covers = [cover for cover in phone.covers() if cover.swallows]
+    if not covers or covers[0].quarter_turns:
+        raise Problem("Nothing blocks touches now, or the phone lies on its side. Run `check` first.", 1)
+    finger = Finger(phone, *phone.screen())
+    status, tracking = 0, 0
+    try:
+        for number, cover in enumerate(covers, 1):
+            points = ts.tap_points(cover)
+            stopped = 0
+            for x, y in points:
+                tracking += 1
+                finger.send(touch_events(0, **finger.at(x, y), tracking=tracking, key=1))
+                time.sleep(0.15)
+                stopped += not phone.touched() - {"cover"}
+                # If the touch got through after all, sliding aside keeps it from pressing anything.
+                finger.send(touch_events(0, **finger.at(min(1, x + 0.05), y)))
+                finger.send(touch_events(0, tracking=ts.NO_TOUCH, key=0))
+                time.sleep(0.3)
+            print(f"{'ok' if stopped == len(points) else 'WRONG'}: spot {number} stopped {stopped} of {len(points)} taps")
+            status |= stopped != len(points)
+    finally:
+        finger.close()
+    print("These taps are made by software and do not go through the glass: they check the protection, "
+          "they cannot find damage.")
+    return int(status)
+
+
 def verify(args):
     phone = Phone(choose(connected(), args.serial))
     if not phone.service_on():
         raise Problem("The service is off. Run `check` first.", 1)
-    return {"side": verify_side, "lock": verify_lock, "stuck": verify_stuck}[args.what](phone, args)
+    checks = {"side": verify_side, "lock": verify_lock, "stuck": verify_stuck, "taps": verify_taps}
+    return checks[args.what](phone, args)
 
 
 def parse(arguments):
@@ -472,7 +508,7 @@ def parse(arguments):
     installing.add_argument("--apk")
     installing.set_defaults(action=install)
     verifying = commands.add_parser("verify", parents=[common])
-    verifying.add_argument("what", choices=["side", "lock", "stuck"])
+    verifying.add_argument("what", choices=["side", "lock", "stuck", "taps"])
     verifying.set_defaults(action=verify)
     return parser.parse_args(arguments)
 

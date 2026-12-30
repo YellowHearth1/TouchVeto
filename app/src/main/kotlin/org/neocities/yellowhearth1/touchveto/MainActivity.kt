@@ -18,7 +18,9 @@ class MainActivity : PageActivity() {
                 )
             },
             openSpot = { startActivity(Intent(this, SpotActivity::class.java).putExtra(SpotActivity.EXTRA_INDEX, it)) },
-            scan = { startActivity(Intent(this, ScanActivity::class.java)) },
+            scan = { handsOff ->
+                startActivity(Intent(this, ScanActivity::class.java).putExtra(ScanActivity.EXTRA_HANDS_OFF, handsOff))
+            },
             openJournal = { startActivity(Intent(this, JournalActivity::class.java)) },
             protectCamera = { protect(listOf(cameraArea)) },
         )

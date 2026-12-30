@@ -3,7 +3,7 @@ A cracked or badly glued screen may press itself: the notification shade opens o
 What it does
 • Blocks touches in the spots you choose, in every app; on the lock screen, only the part of them in the status bar
 • Keeps the notification shade closed when a ghost touch pulls it down
-• Finds the damaged spots: records the touches for a minute and shows which of them look like ghost touches
+• Finds the damaged spots while the phone lies untouched or while you shake and press it, for as long as you want
 • Keeps a journal of touches; tap one, and its place lights up on the screen
 • Protects the area around the front camera with one tap (on Android 9 and older, the middle of the top edge)
 • Can work only while the phone is on its side, for example for videos
@@ -17,4 +17,4 @@ No internet access, no ads, no data collection. The app needs the accessibility 
 What it cannot do
 It does not repair the screen. A blocked spot does not react to your finger either. If a ghost touch slides down very fast, the shade may show for a moment before the app closes it.
 
-Needs Android 7.0 or newer. The app is experimental. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16. Version 0.0.10 was tried on the same phone and on emulators with Android 8.0 and 16.
+Needs Android 7.0 or newer. The app is experimental. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16. Version 0.0.10 was tried on the same phone and on emulators with Android 8.0 and 16, version 0.0.11 only on that phone.

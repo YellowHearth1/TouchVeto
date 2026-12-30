@@ -29,8 +29,9 @@ The person may know nothing about adb. Speak their language, give one step at a 
    [docs/CONNECT.md](../../../docs/CONNECT.md) with the person. The pairing code is theirs to type.
 2. **Record at rest.** The phone lies on a table, unlocked, screen on, nobody touches it. Agree on the start, then
    `python3 tools/touch_doctor.py record still`. Every touch found now is certainly false.
-3. **Record in motion.** `python3 tools/touch_doctor.py record moving`. The person tilts the phone and presses the lower
-   half. Here the tool guesses: touches that stand perfectly still at the very edge, or for two seconds in the upper half.
+3. **Record in motion.** `python3 tools/touch_doctor.py record moving` (`--seconds 300` for more time). The person shakes
+   the phone and presses the sore spots. Here the tool guesses: touches that stand perfectly still in the top row of the
+   screen, or for five seconds. At the sides and at the bottom it never guesses, because hands hold the phone there.
 4. **Report.** `python3 tools/touch_doctor.py report`. Tell the places in plain words. Nothing found: the fault comes and
    goes, repeat when the screen acts up (warm phone, charging, pressure near the edges). If touches keep moving all
    over the screen, or cover a large part of it, say honestly that TouchVeto will not help and the screen needs repair.
@@ -40,7 +41,8 @@ The person may know nothing about adb. Speak their language, give one step at a 
    If the switch is gray (Android 13 and newer): in TouchVeto the line about “Restricted setting” → ⋮ → “Allow
    restricted settings”, then again.
 7. **Block the places.** The tools cannot do it for the person, on purpose: an entrance for tools would be an entrance
-   for any app. In TouchVeto: “Find damaged spots”, a minute of moving the phone, “Show in the journal”. Tapping a touch
+   for any app. In TouchVeto: “Search hands-off” with the phone lying there, or “Search by hand” while the person shakes and
+   presses it; both last until “Done”, then “Show in the journal”. Tapping a touch
    lights its place up; compare it with the report, tick the false touches, “Block the ticked places”. For faults only
    around the camera hole “Protect the camera area” is quicker. If the scan misses a place from the report, block any
    place and move it: “Protected spots” → the spot → “Set the edges exactly”.
@@ -48,6 +50,8 @@ The person may know nothing about adb. Speak their language, give one step at a 
    own yes:
    - `verify stuck --allow touch`: simulates a stuck touch on a protected spot; a finger must still work, the shade must
      stay closed;
+   - `verify taps --allow touch`: opens the home screen and taps every protected spot in five places. Such taps do not go
+     through the glass: they check the protection and cannot find damage;
    - `verify side --allow rotate`: turns the screen to both sides and puts the setting back;
    - `verify lock --allow lock`: locks the phone; the person unlocks it afterwards. On the lock screen only the part of a
      spot in the status bar is blocked, so the PIN can be typed. Do this check last.

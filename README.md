@@ -57,7 +57,7 @@ itself.**
 > [!CAUTION]
 > **This is an experimental project.** It is run by a person who is not a programmer and cannot
 > check the code by reading it — only by trying the program out. Things may break, change or
-> disappear between versions (the current one is 0.0.10, alpha). There is no warranty of any kind;
+> disappear between versions (the current one is 0.0.11, alpha). There is no warranty of any kind;
 > see [LICENSE](LICENSE).
 
 ## Is this your phone?
@@ -93,11 +93,13 @@ You need Android 7.0 or newer; [older versions can do a little less](#older-vers
 3. **Is the switch gray, or do you see “Restricted setting”?** This is how Android 13 and newer treat an app that does
    not come from a store. In TouchVeto tap **Android says “Restricted setting”?**, then **⋮** in the corner, then **Allow
    restricted settings**. Repeat step 2.
-4. Tap **Find damaged spots**. For a minute hold the phone by its sides, tilt it, and press the lower half as if you
-   were typing. Do not touch the upper half. **Do not type your real PIN or a password**: the journal keeps the places of
-   these touches in order.
-5. On the result, dots look like ghost touches and rings like your finger. Tap **Show in the journal**. Tap a touch to
-   light up its place on the screen. Tick the touches you did not make and tap **Block the ticked places**.
+4. Find the damaged spots. Both ways last as long as you want, until you tap **Done**:
+   - **Search hands-off**: put the phone down and do not touch it. Every touch it feels then is a ghost touch.
+   - **Search by hand**: shake and tilt the phone, press the sore spots, do whatever makes the screen act up. **Do not type
+     your real PIN or a password**: the journal keeps the places of these touches in order.
+5. On the result, dots look like ghost touches and rings like touches of a hand. Tap **Show in the journal**. Tap a touch
+   to light up its place on the screen. Tick the touches you did not make and tap **Block the ticked places**. After a search
+   by hand the app does not guess at the sides and at the bottom of the screen, because hands hold the phone there.
 
 Do you use [Obtainium](https://github.com/ImranR98/Obtainium) or
 [Discoverium](https://github.com/cygnusx-1-org/Discoverium)? Instead of step 1, open this page on the phone, tap its badge at
@@ -109,8 +111,7 @@ The phone refuses, you want updates without a store, or you want to check the fi
 Only the area around the camera acts up? Tap **Protect the camera area** instead of steps 4 and 5.
 
 Every spot has a page of its own under **Protected spots**: make it larger or smaller there, set its edges exactly or
-remove it. **Keep notifications from opening over videos** makes the top edge ignore touches while the phone is on its
-side.
+remove it.
 
 ## Let Claude Code do the searching
 
@@ -136,7 +137,7 @@ status bar, where ghost touches pull the shade down; the windows of an accessibi
 When a touch slides down from the top edge, Android 12 and newer take it away from the window that holds it and open the
 shade. So at the top edge TouchVeto lets go of a ghost touch at once: a touch that nobody holds cannot be given to the
 shade. A touch that jumps down in the very first moment is faster than that. Then the shade shows, and TouchVeto closes
-it.
+it again and again until that touch is over.
 
 **A way out stays open.** Spots can take at most a fifth of the screen. At least one navigation button stays free, and
 on a tablet or an unfolded phone all of them do. On the lock screen and in TouchVeto itself only the status bar stays
@@ -151,13 +152,14 @@ number, lock the phone and tap **Emergency call**.
 - Show touches made in other apps: Android does not tell them to anyone. The journal holds only touches on the blocked
   spots and touches recorded during a search.
 - Stop every flash of the shade. When a ghost touch jumps down from the top edge at once, the shade may show, usually
-  for less than a second, before it is closed. The same can happen when two touches land on a spot almost at once.
+  for less than a second, before it is closed. The same can happen when two touches land on a spot almost at once. If
+  such a touch does not end, the shade may stay until it does.
 - Stop every ghost touch while TalkBack is on. TalkBack reads the glass before any window does, so a double ghost touch may
   press what it has highlighted. The search does not see touches then.
 - Promise anything about a lock screen that is on its side: this was not tried on a real phone.
-- Block exactly a fifth with the phone on its side: **Keep notifications from opening over videos** adds a narrow
-  strip (10 dp) along the top edge.
-- Move a touch. If the glass itself reports your finger in the wrong place, no app can correct that.
+- Move a touch. If the glass itself reports your finger in the wrong place, for example presses the key beside the one you
+  touch, no app can correct that. **Search by hand** shows it: the mark is not under your finger. Turn the screen off and
+  on, or restart the phone.
 - Know where the maker of your phone has put the navigation buttons. TouchVeto keeps one free by the layout of Android
   itself; another layout may differ.
 - Fit foldable phones and tablets whose natural position is on the side. The spots may land in the wrong place there.
@@ -175,6 +177,11 @@ TalkBack is told whether a switch is on or off.
 **Version 0.0.10** has a new icon and no longer shows a message on the lock screen after a touch on a protected spot. It was
 installed on the same phone over 0.0.9: the spot was kept and still blocked, and the shade stayed closed. The lock screen
 without the message was tried only on emulators, with Android 8.0 and 16.
+
+**Version 0.0.11** has the two searches without a time limit. It was tried on the same phone on 30 December 2026 with
+simulated touches: a finger going along the edges was no longer taken for a fault, a fault at the camera was found, the
+shade closed after a ghost touch that was held for seconds, and with the phone on its side the person's own swipe opened
+it. Real ghost touches have not been searched for with it yet, and it was not tried on emulators.
 
 0.0.9 was on the phone on 26 and 27 December 2026 and did not crash. Before that, 0.0.8 ran there for several days: it
 blocked hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open.
@@ -196,7 +203,7 @@ The app installs on Android 7.0 and newer. Blocking works the same way everywher
 | 12 and older | The app has no language setting of its own and follows the language of the phone. |
 | 11 and older | The colors are plain light or dark ones, not those of your wallpaper. |
 | 10 and 11 | Touches exactly in the camera hole go to Android itself: they press nothing, but the search and the journal do not see them. |
-| 9 and older | Android does not tell where the camera hole is: **Protect the camera area** takes the middle of the top edge. If the camera is in a corner, use **Find damaged spots**. |
+| 9 and older | Android does not tell where the camera hole is: **Protect the camera area** takes the middle of the top edge. If the camera is in a corner, use one of the searches. |
 | 9 and older | On a phone with a notch or a camera hole that lies on its side, spots beside it are not blocked on the lock screen and in TouchVeto itself. In other apps they are. |
 | 9 and older | Phones usually have no dark theme, so the pages of the app are light. |
 | 7 to 9 | Some phones ask for the PIN before Android has started. No app runs at that moment, so the protection begins after it. |

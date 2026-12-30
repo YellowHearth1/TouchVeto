@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.update
 data class GuardSettings(
     val enabled: Boolean = true,
     val landscapeOnly: Boolean = false,
-    val closeShadeInLandscape: Boolean = true,
     val zones: List<Zone> = emptyList(),
 )
 
@@ -78,7 +77,6 @@ class GuardStore(always: Context, unlocked: Context) {
         preferences.edit {
             putBoolean(ENABLED, current.enabled)
             putBoolean(LANDSCAPE_ONLY, current.landscapeOnly)
-            putBoolean(CLOSE_SHADE, current.closeShadeInLandscape)
             putString(ZONES, current.zones.encode())
         }
     }
@@ -94,7 +92,6 @@ class GuardStore(always: Context, unlocked: Context) {
         return GuardSettings(
             enabled = preferences.getBoolean(ENABLED, defaults.enabled),
             landscapeOnly = preferences.getBoolean(LANDSCAPE_ONLY, defaults.landscapeOnly),
-            closeShadeInLandscape = preferences.getBoolean(CLOSE_SHADE, defaults.closeShadeInLandscape),
             // Without the cut, change() would refuse to remove zones one by one while the rest is too big.
             zones = decodeZones(preferences.getString(ZONES, null).orEmpty()).cutToLimit(),
         )
@@ -103,7 +100,6 @@ class GuardStore(always: Context, unlocked: Context) {
     private companion object {
         const val ENABLED = "enabled"
         const val LANDSCAPE_ONLY = "landscape_only"
-        const val CLOSE_SHADE = "close_shade_in_landscape"
         const val ZONES = "zones"
         const val RECORDS = "records"
     }

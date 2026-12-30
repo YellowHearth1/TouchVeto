@@ -28,26 +28,24 @@ data class Cover(val zone: Zone, val swallowsTouches: Boolean) {
 }
 
 /**
- * Decides what is covered now. [shadeEdge] is the height of the strip that keeps the shade closed.
+ * Decides what is covered now.
  *
  * The person must never be locked out by their own zones. So on the lock screen, where the PIN is
  * typed, and in this app, where zones are removed, only the part of a zone in the spare strip
  * blocks touches, and in every position of the phone some of the navigation stays free.
  */
-fun coversNow(settings: GuardSettings, state: ScreenState, shadeEdge: Float): List<Cover> {
+fun coversNow(settings: GuardSettings, state: ScreenState): List<Cover> {
     if (!settings.enabled || state.scanning) return emptyList()
     val screen = state.screen
     val shown = state.editing || screen.landscape || !settings.landscapeOnly
     val spots = if (shown) settings.zones.map { it.rotated(screen.quarterTurns) } else emptyList()
 
-    // On its side, the phone has the shade behind another edge than the damaged spots.
-    val edge = Zone(0f, 0f, 1f, shadeEdge).takeIf { screen.landscape && settings.closeShadeInLandscape }
     val blocking = if (state.locked || state.editing) {
         spots.mapNotNull { spot -> state.edges.spare?.let(spot::intersection) }
     } else {
         spots
     }
-    val free = state.edges.navigation.fold(listOfNotNull(edge) + blocking) { zones, strip ->
+    val free = state.edges.navigation.fold(blocking) { zones, strip ->
         if (state.largeScreen) zones.mapNotNull { it.outside(strip) } else zones.leavingFree(strip)
     }
     val pictures = if (state.editing) spots else emptyList()

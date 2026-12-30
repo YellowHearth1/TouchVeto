@@ -32,7 +32,7 @@ https://github.com/YellowHearth1/TouchVeto
 [інструментів Android SDK](https://developer.android.com/tools/apksigner):
 
 ```sh
-apksigner verify --print-certs touchveto-v0.0.10.apk
+apksigner verify --print-certs touchveto-v0.0.11.apk
 ```
 
 Відбиток сертифіката SHA-256 має бути точно такий. Якщо він інший, не встановлюйте його.
@@ -61,4 +61,4 @@ TouchVeto до них не належить, тож разом вони не п�
 
 Там, де правило діє, такий застосунок можна встановити й оновити, лише один раз пройшовши в налаштуваннях телефону
 «розширену процедуру» (advanced flow), до якої входить очікування 24 години. Для встановлення з комп'ютера через `adb`
-цього не треба: [під'єднайте телефон](CONNECT.md) (англійською) і виконайте `adb install touchveto-v0.0.10.apk`.
+цього не треба: [під'єднайте телефон](CONNECT.md) (англійською) і виконайте `adb install touchveto-v0.0.11.apk`.

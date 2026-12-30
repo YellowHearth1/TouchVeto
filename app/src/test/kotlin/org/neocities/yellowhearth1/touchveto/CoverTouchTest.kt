@@ -1,5 +1,11 @@
 package org.neocities.yellowhearth1.touchveto
 
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.currentTime
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -73,5 +79,31 @@ class CoverTouchTest {
         assertFalse(alone.lose(70f, 1_300))
         alone.begin(0f, 2_000)
         assertTrue(alone.lose(71f, 2_300))
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class ShadeClosingTest {
+    /** The shade stayed open when a false touch slid down and was then held for longer than a swipe. */
+    @Test
+    fun `the shade is closed as long as nobody says that the false touch is over`() = runTest {
+        val closings = mutableListOf<Long>()
+        val closing = backgroundScope.launch { closeAgainAndAgain(untilStopped = true) { closings += currentTime } }
+        advanceTimeBy(60_000)
+        assertTrue("${closings.count { it < 1_500 }} at first", closings.count { it < 1_500 } >= 15)
+        assertTrue(closings.zipWithNext().all { (one, next) -> next - one <= 500 })
+        assertTrue(closings.last() >= 59_000)
+        closing.cancel()
+        val before = closings.size
+        advanceTimeBy(5_000)
+        assertEquals(before, closings.size)
+    }
+
+    @Test
+    fun `where closing takes other windows along it ends with the swipe`() = runTest {
+        var closings = 0
+        closeAgainAndAgain(untilStopped = false) { closings++ }
+        assertEquals(15, closings)
+        assertEquals(1_500L, currentTime)
     }
 }

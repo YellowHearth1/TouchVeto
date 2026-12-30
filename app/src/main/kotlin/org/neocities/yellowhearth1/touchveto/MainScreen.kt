@@ -14,7 +14,7 @@ class MainActions(
     val openAccessibility: () -> Unit,
     val openAppInfo: () -> Unit,
     val openSpot: (index: Int) -> Unit,
-    val scan: () -> Unit,
+    val scan: (handsOff: Boolean) -> Unit,
     val openJournal: () -> Unit,
     val protectCamera: () -> Unit,
 )
@@ -97,7 +97,16 @@ private fun SpotRows(zones: List<Zone>, cameraArea: Zone, highlighted: Boolean, 
 private fun SearchRows(actions: MainActions) = RowGroup(
     stringResource(R.string.search),
     listOf(
-        { ActionRow(it, stringResource(R.string.find_spots), stringResource(R.string.find_spots_details), actions.scan) },
+        {
+            ActionRow(it, stringResource(R.string.scan_hands_off), stringResource(R.string.scan_hands_off_details)) {
+                actions.scan(true)
+            }
+        },
+        {
+            ActionRow(it, stringResource(R.string.scan_by_hand), stringResource(R.string.scan_by_hand_details)) {
+                actions.scan(false)
+            }
+        },
         { ActionRow(it, stringResource(R.string.journal), stringResource(R.string.journal_details), actions.openJournal) },
     ),
 )
@@ -114,14 +123,6 @@ private fun TimeRows(store: GuardStore, settings: GuardSettings) = RowGroup(
                 stringResource(if (settings.landscapeOnly) R.string.landscape_only_on else R.string.landscape_only_off),
                 settings.landscapeOnly,
             ) { on -> store.change { old -> old.copy(landscapeOnly = on) } }
-        },
-        {
-            SwitchRow(
-                it,
-                stringResource(R.string.close_shade),
-                stringResource(R.string.close_shade_details),
-                settings.closeShadeInLandscape,
-            ) { on -> store.change { old -> old.copy(closeShadeInLandscape = on) } }
         },
     ),
 )

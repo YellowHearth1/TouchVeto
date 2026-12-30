@@ -20,8 +20,10 @@
     <string name="spots_highlighted">While this app is open, these places are highlighted on the screen.</string>
     <string name="spot_details">Change the size or remove</string>
     <string name="search">Search and journal</string>
-    <string name="find_spots">Find damaged spots</string>
-    <string name="find_spots_details">Records the touches on the screen for a minute</string>
+    <string name="scan_hands_off">Search hands-off</string>
+    <string name="scan_hands_off_details">Put the phone down: whatever it feels on its own is a ghost touch</string>
+    <string name="scan_by_hand">Search by hand</string>
+    <string name="scan_by_hand_details">Shake the phone and press the sore spots for as long as you like</string>
     <string name="add_camera">Protect the camera area</string>
     <string name="add_camera_details">The edge of the screen on both sides of the front camera</string>
     <string name="journal_details">Touches that were blocked or found</string>
@@ -29,8 +31,6 @@
     <string name="landscape_only">Only when the phone is on its side</string>
     <string name="landscape_only_on">While you hold it upright, the spots react to touches</string>
     <string name="landscape_only_off">Now the spots are protected in every position</string>
-    <string name="close_shade">Keep notifications from opening over videos</string>
-    <string name="close_shade_details">When the phone is on its side, the top edge does not react to touches</string>
     <string name="spot_hint">The highlighted area on the screen does not react to touches. Make it a little larger than the damaged spot.</string>
     <string name="spot_map">Picture of the phone with this spot</string>
     <string name="spot_smaller">Smaller</string>
@@ -47,12 +47,17 @@
     <string name="spot_remove_text">The screen will react to touches there again. The journal stays.</string>
     <string name="spot_remove_button">Remove</string>
     <string name="too_much">Not everything was blocked: the phone would become hard to use. Block only the places you are sure about.</string>
-    <string name="scan_get_ready">Hold the phone by its sides</string>
-    <string name="scan_recording">Tilt and turn the phone and press the lower half as if you were typing. Do not touch the upper half.</string>
+    <string name="scan_get_ready">Put the phone down and take your hands away</string>
+    <string name="scan_leave_alone">Do not touch the phone. Wait for as long as you like.</string>
+    <string name="scan_all_false">Every touch that appears now is a ghost touch. To finish, tap “Done” without picking the phone up.</string>
+    <string name="scan_provoke">Shake and tilt the phone, press the sore spots. Take as much time as you need.</string>
+    <string name="scan_glass_mistaken">A mark appears where the glass feels a touch. If it is not under your finger, the glass itself is mistaken. Turning the screen off and on or restarting the phone may help.</string>
     <string name="scan_no_secrets">Do not type your real PIN or a password: the search writes down where you press.</string>
-    <string name="scan_stop">Stop</string>
+    <string name="scan_done">Done</string>
     <string name="scan_nothing">No touches this time. Try again when the screen presses itself again, or protect the camera area. If a touch is stuck right now, turn the screen off and on first.</string>
-    <string name="scan_result_hint">The dots look like ghost touches, the rings like touches of your finger. In the journal you can correct this and block the places.</string>
+    <string name="scan_no_ghosts">None of them looks like a ghost touch.</string>
+    <string name="scan_result_hands_off">Nobody was touching the phone then. In the journal you can look at the places and block them.</string>
+    <string name="scan_result_by_hand">The dots look like ghost touches, the rings like touches of a hand. At the sides and at the bottom, where hands hold the phone, the app does not guess: tick such touches in the journal yourself or search hands-off.</string>
     <string name="scan_show">Show in the journal</string>
     <string name="journal">Touch journal</string>
     <string name="journal_clear">Clear</string>
@@ -80,6 +85,10 @@
     <plurals name="scan_found">
         <item quantity="one">%d touch recorded</item>
         <item quantity="other">%d touches recorded</item>
+    </plurals>
+    <plurals name="scan_ghosts">
+        <item quantity="one">%d of them looks like a ghost touch.</item>
+        <item quantity="other">%d of them look like ghost touches.</item>
     </plurals>
     <string-array name="places">
         <item>Top left</item>

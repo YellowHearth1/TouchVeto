@@ -22,11 +22,11 @@ for the tools.
 | Path | What lives there |
 |---|---|
 | `app/src/main/kotlin/…/GuardService.kt` | the service: windows over the spots, closing the shade |
-| `…/CoverTouch.kt` | one touch on a window: when the window steps aside so that the shade cannot take the touch |
+| `…/CoverTouch.kt` | one touch on a window: when the window steps aside so that the shade cannot take the touch, and how long the shade is closed again |
 | `…/CoverPlan.kt` | what is covered now: the pure rules that keep the person from being locked out |
 | `…/AndroidVersion.kt` | what each version of Android can do, from 7.0 (API 24) on; every branch by version asks here |
 | `…/Zone.kt` | rectangles in fractions of the upright screen, joining, the limit |
-| `…/TouchRecord.kt`, `TouchJournal.kt` | the journal and the guess whether a touch is false |
+| `…/TouchRecord.kt`, `TouchJournal.kt` | the journal and the guess whether a touch is false; never a guess at the edges where hands hold the phone |
 | `…/MainScreen.kt`, `SpotActivity.kt`, `ScanActivity.kt`, `JournalScreen.kt` | the screens, Compose with Material 3 |
 | `tools/touchscreen.py` | parsing and judging `getevent` and `dumpsys` output, no phone needed |
 | `tools/touch_doctor.py` | the command line that talks to a phone through adb |

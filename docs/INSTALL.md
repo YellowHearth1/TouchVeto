@@ -32,7 +32,7 @@ installation you can check the file on a computer with `apksigner` from the
 [Android SDK build tools](https://developer.android.com/tools/apksigner):
 
 ```sh
-apksigner verify --print-certs touchveto-v0.0.10.apk
+apksigner verify --print-certs touchveto-v0.0.11.apk
 ```
 
 The SHA-256 digest of the certificate must be exactly this one. If it is not, do not install the file.
@@ -60,4 +60,4 @@ is about certified phones with Android 8 or newer ([Google's explanation](https:
 
 Where the rule applies, such an app is installed and updated only after you go once through the “advanced flow” in the
 settings of the phone, which includes a wait of 24 hours. Installing from a computer through `adb` needs neither: see
-[how to connect a phone](CONNECT.md), then run `adb install touchveto-v0.0.10.apk`.
+[how to connect a phone](CONNECT.md), then run `adb install touchveto-v0.0.11.apk`.
