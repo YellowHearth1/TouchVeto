@@ -17,4 +17,4 @@ No internet access, no ads, no data collection. The app needs the accessibility 
 What it cannot do
 It does not repair the screen. A blocked spot does not react to your finger either. If a ghost touch slides down very fast, the shade may show for a moment before the app closes it.
 
-Needs Android 7.0 or newer. The app is experimental. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16. Version 0.0.10 was tried on the same phone and on emulators with Android 8.0 and 16, version 0.0.11 only on that phone.
+Needs Android 7.0 or newer. The app is experimental. Version 0.0.9 was tried on one real phone, a Google Pixel 6 Pro with GrapheneOS (Android 17), and on emulators with Android 7.0, 8.0, 10, 11 and 16. Version 0.0.10 was tried on the same phone and on emulators with Android 8.0 and 16, version 0.0.11 on that phone and on emulators with Android 8.0, 10, 11 and 16.

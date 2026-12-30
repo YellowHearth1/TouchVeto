@@ -181,7 +181,10 @@ without the message was tried only on emulators, with Android 8.0 and 16.
 **Version 0.0.11** has the two searches without a time limit. It was tried on the same phone on 30 December 2026 with
 simulated touches: a finger going along the edges was no longer taken for a fault, a fault at the camera was found, the
 shade closed after a ghost touch that was held for seconds, and with the phone on its side the person's own swipe opened
-it. Real ghost touches have not been searched for with it yet, and it was not tried on emulators.
+it. Real ghost touches have not been searched for with it yet. On emulators with Android 8.0, 10, 11 and 16 the blocking,
+both searches, the lock screen and the protection after a restart worked. On Android 16 the shade sometimes stayed open
+after a very quick ghost touch: a slow emulator took it for a long press on the status bar, and then Android itself
+refused to close the shade. This did not happen on the phone.
 
 0.0.9 was on the phone on 26 and 27 December 2026 and did not crash. Before that, 0.0.8 ran there for several days: it
 blocked hundreds of ghost touches and did not crash, but after the phone was unlocked, a part of a spot could stay open.
